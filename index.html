@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Gerges & Tarneem</title>
 <meta name="claude:search" content="A wedding invitation page for Gerges and Tarneem. Visitors open an animated envelope, then see a countdown, the schedule, the venue, a photo gallery and an RSVP form. Gold and cream design with flying birds and music.">
 <link rel="icon" href="monogram.png">
@@ -779,8 +779,9 @@
   .d2 .polaroid:nth-of-type(1) img{object-position:94% 50%}
   .d2 .in::after{content:'';position:absolute;inset:0;background:url(arch.webp) center/100% 100% no-repeat;pointer-events:none;transform:scale(calc(1.1 - var(--p)*.1))}
   .d2 figcaption{position:absolute;top:100%;left:0;right:0}
-  .d2{gap:8px;padding:0 36px}
-  .d2 .in{margin-bottom:36px}
+  .d2{gap:8px;padding:0 4px;max-width:470px}
+  .d2 .in{margin-bottom:44px}
+  .d2 figcaption{font-size:32px}
   .venue-btn{border:0;font-family:inherit;cursor:pointer}
   .album-stack{position:relative;width:240px;height:230px;margin:0 auto 18px}
   .album-stack img{position:absolute;left:45px;top:14px;width:150px;height:195px;object-fit:cover;border:7px solid #fff;border-bottom-width:24px;box-shadow:0 12px 24px -12px #4c380f}
@@ -857,6 +858,20 @@
   #bookEntry .leaf-flower{width:52%;margin:0 auto}
   .leaf-no{position:absolute;right:24px;bottom:16px;font:italic 14px 'Cormorant Garamond',serif;color:#a8966c}
   .leaf.turning{position:absolute;margin:0;pointer-events:none;backface-visibility:hidden}
+  .draw-toggle{display:flex;align-items:center;gap:10px;width:100%;margin:2px 0 18px;padding:10px 12px;text-align:left;background:linear-gradient(180deg,#fffaf0,#f3e7c4);border:1.5px solid var(--gold);border-radius:16px;box-shadow:0 4px 0 #b8963f,0 10px 16px -8px #4c380f99;color:var(--burgundy-dark);cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+  .draw-toggle:active{transform:translateY(3px);box-shadow:0 1px 0 #b8963f}
+  .draw-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .dt-icon,.dt-arrow{flex:none;display:grid;place-items:center;border-radius:50%}
+  .dt-icon{width:40px;height:40px;background:var(--burgundy-dark);color:#fff;animation:penWiggle 2.6s ease-in-out infinite}
+  .dt-arrow{width:30px;height:30px;border:1px solid var(--gold);background:#fff}
+  .dt-arrow svg{transition:rotate .3s ease}
+  .draw-toggle[aria-expanded=true] .dt-arrow svg{rotate:180deg}
+  .dt-text{flex:1;line-height:1.35}
+  .dt-text b{display:block;font:600 13px 'Poppins',sans-serif}
+  .dt-text small{font:italic 14px 'Cormorant Garamond',serif;color:#7d6c43}
+  @keyframes penWiggle{0%,70%,100%{rotate:0deg}76%{rotate:-14deg}82%{rotate:12deg}88%{rotate:-7deg}}
+  @media (prefers-reduced-motion:reduce){.dt-icon{animation:none}}
+  #drawPanel[hidden]{display:none}
   #lightbox { position:fixed; inset:0; z-index:300; display:none; align-items:center; justify-content:center; background:rgba(20,15,8,.92); cursor:zoom-out; }
   #lightbox.open { display:flex; }
   #lightbox img { max-width:92vw; max-height:86vh; }
@@ -1240,6 +1255,10 @@
   @keyframes aFade { from { opacity:0; } }
   @keyframes aZoom { from { opacity:0; scale:.93; } }
   @keyframes aOpen { from { opacity:0; scale:.6 1; } }
+  /* no zoom: iOS zooms into any field with text under 16px */
+  html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
+  input,textarea,select{font-size:max(16px,1em)!important}
+  #bookName{font-size:22px!important}
 </style>
 </head>
 <body class="intro-active">
@@ -1488,7 +1507,12 @@
           <textarea id="rsvpWish" rows="3" placeholder="Write your wishes here" maxlength="500" dir="auto"></textarea>
         </div>
 
-        <div class="rsvp-field">
+        <button type="button" class="draw-toggle" id="drawToggle" aria-expanded="false" aria-controls="drawPanel">
+          <span class="dt-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></svg></span>
+          <span class="dt-text"><b id="drawTitle">Add a drawing</b><small id="drawSub">Tap to open</small></span>
+          <span class="dt-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div id="drawPanel" hidden class="rsvp-field">
           <label>Draw or Sign</label>
           <div class="stickers" id="stickers">
             <button type="button" data-s="heart" aria-label="Heart">❤</button>
@@ -2262,6 +2286,14 @@
         for (let p = 0; p < d.length; p += 4) if (d[p] < 250 || d[p + 1] < 250 || d[p + 2] < 250) return true;
         return false;
       }
+      function drawOpen(on) {
+        $('drawPanel').hidden = !on;
+        $('drawToggle').setAttribute('aria-expanded', on);
+        $('drawTitle').textContent = on ? 'Close drawing' : inked() ? 'Your drawing is added ✓' : 'Add a drawing';
+        $('drawSub').textContent = on ? 'Your drawing stays saved' : inked() ? 'Tap to edit' : 'Tap to open';
+        if (!on) pick(null);
+      }
+      $('drawToggle').addEventListener('click', () => drawOpen($('drawPanel').hidden));
       $('openBook').addEventListener('click', async () => {
         $('bookName').value = $('rsvpName').value.trim();
         $('bookStatus').textContent = '';
@@ -2289,7 +2321,7 @@
           entries.push(entry);
           $('rsvpWish').value = '';
           resetPad();
-          pick(null);
+          drawOpen(false);
           read(entries.length - 1);
           try {
             $('bookRsvp').textContent = await saveRsvp()
@@ -2305,6 +2337,8 @@
       $('bookSwitch').addEventListener('click', () => $('bookWrite').hidden ? write() : read(entries.length - 1));
     })();
 
+    // block pinch zoom on iPhone
+    ['gesturestart', 'gesturechange'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
   </script>
 
 </body>
