@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>RSVP Dashboard — Tarneem &amp; Gerges</title>
+<title>RSVP Dashboard — Gerges &amp; Tarneem</title>
 <meta name="robots" content="noindex, nofollow">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -402,6 +402,8 @@
   @media (min-width: 560px) {
     .dash { border: 1px solid #ece3d1; margin-top: 24px; border-radius: 18px; overflow: hidden; }
   }
+  .rsvp-guests { white-space: pre-line; }
+  .rsvp-drawing { width:100%; max-width:240px; margin:8px 0; border:1px solid #ece3d1; border-radius:8px; }
 </style>
 </head>
 <body>
@@ -410,7 +412,7 @@
   <div class="gate" id="gate">
     <img class="gate-logo" src="lovelink-logo.png" alt="LoveLink">
     <p class="gate-title">RSVP Dashboard</p>
-    <p class="gate-sub">Tarneem &amp; Gerges — Private Access</p>
+    <p class="gate-sub">Gerges &amp; Tarneem — Private Access</p>
     <form class="gate-form" id="gateForm" autocomplete="off">
       <input class="gate-input" id="gatePassword" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="••••" autocomplete="off">
       <p class="gate-error" id="gateError"></p>
@@ -423,7 +425,7 @@
     <div class="dash-header">
       <img class="dash-logo" src="lovelink-logo.png" alt="LoveLink">
       <div class="dash-header-text">
-        <p class="dash-eyebrow">Tarneem &amp; Gerges</p>
+        <p class="dash-eyebrow">Gerges &amp; Tarneem</p>
         <p class="dash-title">RSVP Dashboard</p>
       </div>
       <button class="logout-btn" id="logoutBtn">Log Out</button>
@@ -528,6 +530,7 @@
         guestCount: r.guest_count,
         attending: r.attending,
         message: r.message,
+        drawing: r.drawing,
         tableNumber: r.table_number,
         source: 'form',
         submittedAt: r.created_at
@@ -630,6 +633,7 @@
             '<div class="rsvp-name">' + escapeHtml(r.name) + '</div>' +
             '<div class="rsvp-meta">' + r.guestCount + ' ' + (r.guestCount === 1 ? 'guest' : 'guests') + '</div>' +
             (r.message ? '<div class="rsvp-guests">' + escapeHtml(r.message) + '</div>' : '') +
+            (/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(r.drawing || '') ? '<img class="rsvp-drawing" alt="Drawing" src="' + r.drawing + '">' : '') +
             '<span class="rsvp-tag"' + (r.attending ? '' : ' style="color:#c98a8a; background:rgba(201,138,138,0.14);"') + '>' +
               (r.attending ? 'Attending' : 'Not Attending') +
             '</span>' +

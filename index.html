@@ -3,24 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Tarneem & Gerges</title>
+<title>Gerges & Tarneem</title>
+<link rel="icon" href="monogram.png">
 
 <!-- ============ LINK PREVIEW (WhatsApp / Facebook / etc.) ============ -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gerges-tarneem-w.vercel.app/">
-<meta property="og:title" content="Tarneem & Gerges — We're Getting Married">
-<meta property="og:description" content="1.2.2027 — Join us as we celebrate our wedding!">
-<meta property="og:image" content="https://gerges-tarneem-w.vercel.app/og-photo.jpg?v=3">
+<meta property="og:title" content="Gerges & Tarneem — We're Getting Married">
+<meta property="og:description" content="1 February 2027 — Join us as we celebrate our wedding!">
+<meta property="og:image" content="https://gerges-tarneem-w.vercel.app/og-photo.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Tarneem & Gerges — We're Getting Married">
-<meta name="twitter:description" content="1.2.2027 — Join us as we celebrate our wedding!">
-<meta name="twitter:image" content="https://gerges-tarneem-w.vercel.app/og-photo.jpg?v=3">
+<meta name="twitter:title" content="Gerges & Tarneem — We're Getting Married">
+<meta name="twitter:description" content="1 February 2027 — Join us as we celebrate our wedding!">
+<meta name="twitter:image" content="https://gerges-tarneem-w.vercel.app/og-photo.jpg?v=4">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amiri&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -34,7 +35,7 @@
   }
 
   html, body {
-    height: 100%;
+    min-height: 100%;
     background: #0b0b0d;
     font-family: 'Poppins', 'Segoe UI', Tahoma, sans-serif;
     /* Page is dir="rtl": any element that's allowed to stick out past the
@@ -45,6 +46,9 @@
        horizontal overflow at the page level so that can never happen. */
     overflow-x: hidden;
   }
+
+  body { overflow-x: clip; }
+  html:has(body.intro-active) { overflow: hidden; }
 
   body.intro-active {
     overflow: hidden;
@@ -758,57 +762,116 @@
     padding: 0 28px;
   }
 
-  .polaroid-stack {
-    position: relative;
-    width: min(74vw, 290px);
-    aspect-ratio: 290 / 428;
-    margin: 12px auto 30px;
-    cursor: pointer;
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-tap-highlight-color: transparent;
-  }
+  .memory-line{position:relative;direction:ltr;max-width:400px;margin:12px auto 0;padding:0 20px;display:flex;flex-direction:column;gap:30px;cursor:zoom-in;counter-reset:fr}
+  .polaroid{margin:0;position:relative;--p:0;--q:0;counter-increment:fr}
+  .polaroid .in{position:relative}
+  .polaroid .ph{position:relative;overflow:hidden;background:#f4efe4}
+  .polaroid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+  .polaroid figcaption{font:400 27px/1.2 'Alex Brush',cursive;color:var(--burgundy-dark);padding-top:8px}
+  .picker{margin:0 auto 22px;font:600 13px 'Amiri',serif;color:var(--burgundy-dark)}
+  .picker div{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:8px;direction:ltr}
+  .picker button{width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--burgundy-dark);font:600 16px 'Poppins',sans-serif;cursor:pointer}
+  .picker button[aria-pressed=true]{background:var(--burgundy);color:#fff}
+  .picker span{display:block;margin-top:8px;font-size:16px}
 
-  .polaroid {
-    position: absolute;
-    inset: 0;
-    margin: 0;
-    padding: 11px 11px 0;
-    display: flex;
-    flex-direction: column;
-    background: #fff;
-    box-shadow: 0 16px 32px -14px rgba(76, 56, 15, 0.45);
-    transition: transform .55s ease, opacity .55s ease;
-    opacity: 0;
-  }
-
-  .polaroid img {
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
-    display: block;
-    background: #f4efe4;
-  }
-
-  .polaroid img.wide { object-fit: contain; }
-
-  .polaroid figcaption {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: 21px;
-    color: var(--burgundy-dark);
-  }
-
-  .polaroid.fly { transform: translateX(120%) rotate(18deg) !important; opacity: 0 !important; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .polaroid { transition: opacity .3s ease; }
-    .polaroid.fly { transform: none !important; }
-  }
+  /* 1 film: develops with scroll */
+  .d1{gap:0;max-width:370px;padding:14px 34px;background:repeating-linear-gradient(#0000 0 9px,var(--cream) 9px 21px,#0000 21px 30px) 9px 0/13px 30px repeat-y,repeating-linear-gradient(#0000 0 9px,var(--cream) 9px 21px,#0000 21px 30px) calc(100% - 9px) 0/13px 30px repeat-y,#17120b}
+  .d1 .polaroid{padding:6px 0 10px}
+  .d1 .ph{border-radius:6px}
+  .d1 img{aspect-ratio:1;filter:sepia(calc(1 - var(--p))) brightness(calc(.15 + var(--p)*.85)) contrast(calc(1.6 - var(--p)*.6));transform:scale(calc(1.12 - var(--p)*.12))}
+  .d1 .ph::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,#0000 30%,#ffb34788 50%,#0000 70%);transform:translateX(calc(var(--p)*240% - 120%));mix-blend-mode:screen}
+  .d1 figcaption{font:600 11px 'Poppins',sans-serif;color:#e0a94a;display:flex;justify-content:space-between;padding:7px 2px 0}
+  .d1 figcaption::before{content:'▸ ' counter(fr) 'A'}
+  .polaroid:nth-of-type(2){--y:56%}.polaroid:nth-of-type(3){--y:62%}.polaroid:nth-of-type(4){--y:92%}.polaroid:nth-of-type(5){--y:82%}.polaroid:nth-of-type(6){--y:86%}.polaroid:nth-of-type(7){--y:76%}.polaroid:nth-of-type(8){--y:70%}
+  .polaroid img{object-position:50% var(--y,50%)}
+  /* 2 flower arch */
+  .d2{gap:18px;padding:0 4px}
+  .d2 .in{aspect-ratio:832/1000;margin-bottom:42px;opacity:var(--p);transform:translateY(calc((1 - var(--p))*36px))}
+  .d2 .ph{position:absolute;inset:8% 20.1% 5.5% 20.4%;border-radius:999px 999px 6px 6px}
+  .d2 img{height:100%;aspect-ratio:auto;transform:scale(calc(1.14 - var(--p)*.14))}
+  .d2 .polaroid:nth-of-type(1) img{object-position:94% 50%}
+  .d2 .in::after{content:'';position:absolute;inset:0;background:url(arch.webp) center/100% 100% no-repeat;pointer-events:none;transform:scale(calc(1.1 - var(--p)*.1))}
+  .d2 figcaption{position:absolute;top:100%;left:0;right:0}
+  /* 4 gold drawing that fills with colour */
+  .d4{gap:26px;padding:0 20px}
+  .d4 .polaroid{--c:max(0,calc((var(--p) - .35) / .65))}
+  .d4 .in{background:#fdf9f0;padding:9px 9px 2px;border:1px solid var(--gold);box-shadow:0 18px 30px -22px #4c380f}
+  .d4 .ph{background:#fdf9f0}
+  .d4 .ph::before{content:'';position:absolute;inset:0;background:center var(--y,50%)/cover no-repeat;clip-path:inset(0 0 calc(100% - min(100%,var(--p) * 250%)) 0)}
+  .d4 img{position:relative;-webkit-mask-image:radial-gradient(circle at 50% 70%,#000 calc(var(--c) * 150% - 25%),#0000 calc(var(--c) * 150%));mask-image:radial-gradient(circle at 50% 70%,#000 calc(var(--c) * 150% - 25%),#0000 calc(var(--c) * 150%))}
+  .polaroid b{display:none}
+  /* 7 envelope opens, then the photo rises */
+  .d7{gap:30px;padding:0 30px}
+  .d7 .polaroid{padding-top:14%;--k:calc(var(--p) * 9);--r:clamp(0,calc((var(--p) - .52) / .48),1);--o:clamp(0,calc((var(--p) - .5) * 25),1)}
+  .d7 .in{aspect-ratio:696/920}
+  .d7 b{display:block;position:absolute;inset:0;background:center/100% 100% no-repeat}
+  .d7 .in::after{content:'';position:absolute;z-index:3;inset:0;background:url(env-front.webp) center/100% 100% no-repeat;opacity:var(--o);pointer-events:none}
+  .d7 .ph{position:absolute;z-index:1;left:18%;width:64%;top:-10%;height:81.5%;background:#fff;padding:7px;box-shadow:0 6px 18px -6px #4c380f88;opacity:var(--o);transform:translateY(calc((1 - var(--r)) * 66%));clip-path:inset(-30px -30px calc((1 - var(--r)) * 66% - (var(--r) * 30px)) -30px)}
+  .d7 img{aspect-ratio:4/5}
+  .d7 figcaption{position:absolute;z-index:2;left:0;right:0;top:52%;padding:0;opacity:calc(var(--r) * 4 - 3)}
+  .d7 b:nth-of-type(1){background-image:url(env-1.webp)}
+  .d7 b:nth-of-type(2){background-image:url(env-2.webp);opacity:clamp(0,calc((var(--k) - 1) * 2),1)}
+  .d7 b:nth-of-type(3){background-image:url(env-3.webp);opacity:clamp(0,calc((var(--k) - 2) * 2),1)}
+  .d7 b:nth-of-type(4){background-image:url(env-4.webp);opacity:clamp(0,calc((var(--k) - 3) * 2),1)}
+  .d7 b:nth-of-type(5){background-image:url(env-5.webp);opacity:clamp(0,calc((var(--k) - 4) * 2),1)}
+  .d4 .polaroid:nth-of-type(1) .ph::before{background-image:url(sketch-01.jpg)}
+  .d4 .polaroid:nth-of-type(2) .ph::before{background-image:url(sketch-02.jpg)}
+  .d4 .polaroid:nth-of-type(3) .ph::before{background-image:url(sketch-04.jpg)}
+  .d4 .polaroid:nth-of-type(4) .ph::before{background-image:url(sketch-05.jpg)}
+  .d4 .polaroid:nth-of-type(5) .ph::before{background-image:url(sketch-11.jpg)}
+  .d4 .polaroid:nth-of-type(6) .ph::before{background-image:url(sketch-12.jpg)}
+  .d4 .polaroid:nth-of-type(7) .ph::before{background-image:url(sketch-13.jpg)}
+  .d4 .polaroid:nth-of-type(8) .ph::before{background-image:url(sketch-14.jpg)}
+  /* 5 oval frames, short two columns */
+  .d5{display:grid;grid-template-columns:1fr 1fr;gap:10px 4px;padding:0 8px 34px}
+  .d5 .polaroid:nth-of-type(even){top:34px}
+  .d5 .in{opacity:var(--p);transform:scale(calc(.65 + var(--p)*.35)) rotate(calc((1 - var(--p))*-8deg))}
+  .d5 .ph{aspect-ratio:705/965;background:none}
+  .d5 img{position:absolute;left:11.6%;top:13.7%;width:77.2%;height:74.9%;aspect-ratio:auto;clip-path:ellipse(calc(50% / 1.5) calc(50% / 1.5) at calc(50% - var(--tx,0%)) calc(50% - var(--ty,0%)));transform:scale(1.5) translate(var(--tx,0%),var(--ty,0%))}
+  .d5 .ph::after{content:'';position:absolute;inset:0;background:url(oval.webp) center/100% 100% no-repeat;pointer-events:none}
+  .d5 figcaption{font-size:22px;padding-top:0}
+  .d5 .polaroid:nth-of-type(1),.d6 .polaroid:nth-of-type(1){--tx:-16.7%;--ty:0%}
+  .d5 .polaroid:nth-of-type(2),.d6 .polaroid:nth-of-type(2){--tx:0%;--ty:-4%}
+  .d5 .polaroid:nth-of-type(3),.d6 .polaroid:nth-of-type(3){--tx:0%;--ty:-10%}
+  .d5 .polaroid:nth-of-type(4),.d6 .polaroid:nth-of-type(4){--tx:-12%;--ty:-16.7%}
+  .d5 .polaroid:nth-of-type(5),.d6 .polaroid:nth-of-type(5){--tx:10%;--ty:-16.7%}
+  .d5 .polaroid:nth-of-type(6),.d6 .polaroid:nth-of-type(6){--tx:8%;--ty:-16.7%}
+  .d5 .polaroid:nth-of-type(7),.d6 .polaroid:nth-of-type(7){--tx:0%;--ty:-16.7%}
+  .d5 .polaroid:nth-of-type(8),.d6 .polaroid:nth-of-type(8){--tx:0%;--ty:-14%}
+  /* 6 family gallery wall */
+  .d6{display:grid;grid-template-columns:repeat(6,1fr);gap:20px 6px;padding:14px 12px 6px;align-items:center}
+  .d6 .polaroid{grid-column:span 2;--t:-2.5deg}
+  .d6 .polaroid:nth-of-type(even){--t:2.5deg}
+  .d6 .polaroid:nth-of-type(1){grid-column:span 6;--t:0deg}
+  .d6 .polaroid:nth-of-type(2),.d6 .polaroid:nth-of-type(3),.d6 .polaroid:nth-of-type(n+7){grid-column:span 3}
+  .d6 .in{opacity:calc(var(--p) * 1.6);transform-origin:50% -14px;transform:translateY(calc((1 - var(--p)) * -28px)) rotate(calc(var(--t) + (1 - var(--p)) * 14deg))}
+  .d6 .in::before{content:'';position:absolute;left:47%;top:-13px;width:7px;height:7px;border-radius:50%;background:#9c7a2f;box-shadow:0 2px 3px #0005}
+  .d6 .ph{aspect-ratio:653/817;background:none;filter:drop-shadow(0 8px 7px #4c380f55)}
+  .d6 img{position:absolute;left:10.3%;top:8.5%;width:79.4%;height:83%;aspect-ratio:auto}
+  .d6 .ph::after{content:'';position:absolute;inset:0;background:url(frame.webp) center/100% 100% no-repeat;pointer-events:none}
+  .d6 .polaroid:nth-of-type(1) .ph{aspect-ratio:817/653}
+  .d6 .polaroid:nth-of-type(1) img{left:8.5%;top:10.3%;width:83%;height:79.4%;object-position:50% 56%}
+  .d6 .polaroid:nth-of-type(1) .ph::after{background-image:url(frame-wide.webp)}
+  .d6 figcaption{display:none}
+  /* final polish: shorter long layouts */
+  .d2{gap:8px;padding:0 36px}
+  .d2 .in{margin-bottom:36px}
+  .d4{display:grid;grid-template-columns:1fr 1fr;gap:16px 10px;padding:0 12px 30px}
+  .d4 .polaroid:nth-of-type(even){top:30px}
+  .d4 .in{padding:6px 6px 2px}
+  .d4 figcaption{font-size:22px}
+  .d7{gap:6px;padding:0 66px}
+  .d7{gap:44px}
+  .d7 figcaption{top:100%;opacity:var(--p)}
+  .d6 .polaroid:nth-of-type(n+2) img{transform:scale(1.5) translate(var(--tx,0%),var(--ty,0%));clip-path:inset(calc(16.67% - var(--ty,0%)) calc(16.67% + var(--tx,0%)) calc(16.67% + var(--ty,0%)) calc(16.67% - var(--tx,0%)))}
+  .d6 .polaroid:nth-of-type(4){--tx:-5%}
+  .d7{padding:0 48px 36px}
+  .d7 .polaroid{padding-top:22%}
+  .d7 .ph{left:12%;width:76%;top:-18%;height:89.5%;transform:translateY(calc((1 - var(--r)) * 70%));clip-path:inset(-30px -30px calc((1 - var(--r)) * 70% - (var(--r) * 30px)) -30px)}
+  #lightbox { position:fixed; inset:0; z-index:300; display:none; align-items:center; justify-content:center; background:rgba(20,15,8,.92); cursor:zoom-out; }
+  #lightbox.open { display:flex; }
+  #lightbox img { max-width:92vw; max-height:86vh; }
+  #wishStep[hidden], #nextStep[hidden] { display:none; }
 
   .gallery-hint {
     font-size: 10px;
@@ -1097,6 +1160,87 @@
   .olive { -webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent); mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent); position:absolute; top:30px; width:60px; pointer-events:none; opacity:.92; }
   .olive-l { left:-22px; } .olive-r { right:-22px; }
   #rsvpSection .rsvp-form { max-width:min(320px, 100% - 16px); }
+  .rsvp-field textarea { width:100%; padding:12px; border:1.5px solid #e3dbc9; border-radius:12px; background:#fff; font:14px 'Poppins',sans-serif; color:#3a3226; resize:vertical; outline:none; }
+  .rsvp-field textarea:focus { border-color:var(--gold); }
+  #drawPad { display:block; width:100%; aspect-ratio:10/7; background:#fff; border:1.5px dashed var(--gold); border-radius:12px; touch-action:none; cursor:crosshair; }
+  .draw-tools { display:flex; direction:ltr; align-items:center; gap:10px; margin-top:8px; }
+  .draw-tools [data-color] { width:28px; height:28px; border-radius:50%; border:2px solid #fff; cursor:pointer; }
+  .draw-tools [aria-pressed="true"] { outline:2px solid var(--gold); }
+  #drawClear { margin-left:auto; background:none; border:none; color:var(--burgundy); text-decoration:underline; font-size:12px; cursor:pointer; }
+  .hero-label, .hero-date { text-shadow:0 1px 3px rgba(0,0,0,.9), 0 0 14px rgba(0,0,0,.7); }
+  .hero-label { color:#fff6dc; }
+  .verse { background:var(--cream); padding:4px 30px 26px; text-align:center; color:var(--burgundy-dark); }
+  .verse p { font-family:'Amiri','Traditional Arabic',serif; font-size:21px; line-height:2; max-width:380px; margin:0 auto; }
+  .verse cite { display:block; margin-top:6px; font-style:normal; font-size:13px; color:var(--burgundy); }
+  .closing { position:relative; background:#0d1017; text-align:center; color:#fdf3d8; }
+  .closing > img { display:block; width:100%; aspect-ratio:3/4.5; object-fit:cover; -webkit-mask-image:linear-gradient(#000 80%,transparent); mask-image:linear-gradient(#000 80%,transparent); }
+  .sea-wave { position:absolute; top:-1px; left:0; width:100%; height:52px; }
+  .closing-top { position:absolute; top:13%; left:0; right:0; }
+  .closing-top h2 { font-family:'Alex Brush',cursive; font-weight:400; font-size:clamp(48px,15vw,68px); text-shadow:0 2px 14px rgba(0,0,0,.45); }
+  .closing-top p { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:18px; }
+  .closing-bottom { position:relative; margin-top:-90px; padding:0 20px 34px; }
+  .c-names { font-family:'Alex Brush',cursive; font-size:36px; color:var(--gold-light); }
+  .c-date { font-family:'Cormorant Garamond',serif; font-size:18px; letter-spacing:1px; margin-bottom:18px; }
+  .closing-bottom a { display:inline-block; padding:11px 26px; border:1px solid var(--gold); border-radius:30px; color:var(--gold-light); text-decoration:none; font-size:12px; }
+  .closing + .site-footer { background:#0d1017; border-top:1px solid rgba(201,162,75,.3); }
+  .closing + .site-footer .footer-logo { filter:brightness(0) invert(.85); }
+  .closing + .site-footer .footer-cta { color:var(--gold-light); background:transparent; }
+  .hero-photo .fade-to-cream { display:none; }
+  .hero-photo .duotone, .hero-photo .shade { -webkit-mask-image:linear-gradient(#000 76%,transparent 85%); mask-image:linear-gradient(#000 76%,transparent 85%); }
+  .hero-photo img { object-position:center bottom; filter:none; }
+  .closing-top { top:24%; }
+  .timeline-item { min-height:64px; margin-bottom:28px; display:flex; align-items:center; }
+  .timeline-content { flex-shrink:0; width:calc(50% - 33px); }
+  .timeline-item.side-right .timeline-content { padding-right:0; text-align:left; }
+  .timeline-item.side-left .timeline-content { padding-left:0; text-align:right; }
+  .timeline-dot { display:none; }
+  .tl-icon { position:absolute; left:calc(50% - 23px); top:calc(50% - 23px); z-index:2; width:46px; height:46px; padding:6px;
+    border-radius:50%; background:var(--cream); border:1px solid rgba(201,162,75,.5); box-sizing:border-box;
+    fill:none; stroke:var(--burgundy); stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; transition:box-shadow .5s ease; }
+  .timeline-item.in-view .tl-icon { box-shadow:0 0 0 3px rgba(201,162,75,.12); }
+  .tl-icon * { stroke-dasharray:1 1; stroke-dashoffset:1; transition:stroke-dashoffset 1.4s ease .2s; }
+  .tl-icon .thin { stroke-width:1; }
+  .tl-icon .fill { fill:var(--gold); stroke:none; opacity:0; transition:opacity .6s ease 1.2s; }
+  .timeline-item.in-view .tl-icon * { stroke-dashoffset:0; }
+  .timeline-item.in-view .tl-icon .fill { opacity:1; }
+  /* ============ POLISH ============ */
+  .bird-crossing { height:72px; }
+  #openBtn { padding:14px 30px; white-space:nowrap; border:1px solid #c9a24b; border-radius:40px; cursor:pointer;
+    background:rgba(255,250,238,.85); color:#6b4f18; font:500 12px 'Poppins',sans-serif; letter-spacing:3px; text-transform:uppercase;
+    animation:openPulse 2s ease-out infinite; }
+  @keyframes openPulse { 0% { box-shadow:0 0 0 0 rgba(201,162,75,.55); } 100% { box-shadow:0 0 0 14px rgba(201,162,75,0); } }
+  .stage { cursor:pointer; }
+  .hero-photo img.mono-hero { height:auto; object-fit:contain; position:absolute; z-index:3; top:calc(env(safe-area-inset-top) + 22px); left:50%; transform:translateX(-50%);
+    width:78px; filter:brightness(0) invert(1) sepia(.18) drop-shadow(0 2px 8px rgba(0,0,0,.45)); }
+  .mono-closing { width:74px; margin:0 auto 8px; display:block; }
+  .times { display:flex; direction:ltr; justify-content:center; align-items:center; gap:22px; margin:12px 0 20px; }
+  .times span { display:block; font-size:10px; letter-spacing:2.5px; text-transform:uppercase; color:#7a715f; }
+  .times b { font:600 24px 'Cormorant Garamond',serif; color:var(--green); }
+  .times i { width:1px; height:34px; background:rgba(201,162,75,.5); }
+  .c-date small { display:block; margin-top:6px; font-size:14px; opacity:.85; }
+  /* ============ FOOTER SPOTLIGHT ============ */
+  .site-footer { padding-top:24px; padding-bottom:calc(24px + env(safe-area-inset-bottom)); }
+  .closing + .site-footer .footer-logo { width:36px; margin-bottom:8px; filter:brightness(0) saturate(100%) invert(84%) sepia(24%) saturate(640%) hue-rotate(2deg); }
+  .footer-tagline { font-size:10px; color:#e9d9a8; margin-bottom:12px; }
+  .footer-cta { font-size:10.5px; padding:8px 16px; }
+  .closing + .site-footer .footer-cta { border-color:rgba(201,162,75,.7); }
+  .site-footer > * { opacity:0; transform:translateY(12px); transition:opacity .7s ease, transform .7s ease, background .2s; }
+  .site-footer.pop > * { opacity:1; transform:none; }
+  .site-footer.pop .footer-tagline { transition-delay:.15s; }
+  .site-footer.pop .footer-cta { transition-delay:.3s; animation:footGlow 1.6s ease-out 1.1s 2; }
+  @keyframes footGlow { 0% { box-shadow:0 0 0 0 rgba(201,162,75,.5); } 100% { box-shadow:0 0 0 10px rgba(201,162,75,0); } }
+  /* ============ ENTRANCE ANIMATIONS (one calm system) ============ */
+  html.anim [data-a]:not(.a-in) { opacity:0; }
+  [data-a].a-in { animation:aUp .9s cubic-bezier(.22,1,.36,1) backwards; }
+  [data-a="fade"].a-in { animation-name:aFade; animation-duration:1.3s; }
+  [data-a="zoom"].a-in { animation-name:aZoom; animation-duration:1.2s; }
+  [data-a="open"].a-in { animation-name:aOpen; animation-duration:1.2s; }
+  [data-a="down"].a-in { animation-name:aDown; animation-duration:1.2s; }
+  @keyframes aUp { from { opacity:0; translate:0 18px; } }
+  @keyframes aDown { from { opacity:0; translate:0 -14px; } }
+  @keyframes aFade { from { opacity:0; } }
+  @keyframes aZoom { from { opacity:0; scale:.93; } }
+  @keyframes aOpen { from { opacity:0; scale:.6 1; } }
 </style>
 </head>
 <body class="intro-active">
@@ -1108,27 +1252,29 @@
     <img class="poster" id="poster" src="poster.png" alt="envelope">
 
     <audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
-    <video id="envelopeVideo" playsinline autoplay muted preload="auto">
+    <video id="envelopeVideo" playsinline muted preload="auto">
       <source src="envelope.mp4" type="video/mp4">
     </video>
 
     <div class="btn-wrap" id="btnWrap">
-      <button id="skipBtn">Skip Intro</button>
+      <button id="openBtn" type="button">Tap to Open</button>
     </div>
   </div>
 
   <!-- ============ HERO SECTION ============ -->
-  <section class="hero-section hidden-init" id="heroSection">
+  <section class="hero-section hidden-init" id="heroSection" dir="ltr">
     <div class="hero-photo">
-      <img src="hero.jpg" alt="Tarneem & Gerges">
+      <img src="hero.jpg?v=3" alt="Gerges & Tarneem">
       <div class="duotone"></div>
       <div class="shade"></div>
       <div class="fade-to-cream"></div>
 
+      <img class="mono-hero" src="monogram.png" alt="G &amp; T monogram">
+
       <div class="hero-text">
         <p class="hero-label">We're Getting Married</p>
-        <h1 class="hero-names">Tarneem <span class="amp">&amp;</span> Gerges</h1>
-        <p class="hero-date">1.2.2027</p>
+        <h1 class="hero-names">Gerges <span class="amp">&amp;</span> Tarneem</h1>
+        <p class="hero-date">1 February 2027</p>
         <div class="divider">
           <span class="line"></span>
           <svg viewBox="0 0 24 24"><path d="M12 2C9 7 7 9 2 12c5 3 7 5 10 10 3-5 5-7 10-10-5-3-7-5-10-10z"/></svg>
@@ -1145,27 +1291,32 @@
       <div class="count-box"><span class="num" id="cd-secs">00</span><span class="lbl">Secs</span></div>
     </div>
 
+    <blockquote class="verse" dir="rtl" lang="ar">
+      <p>لِتَكُونَ عَيْنَاكَ مَفْتُوحَتَيْنِ عَلَى هذَا الْبَيْتِ لَيْلاً وَنَهَارًا، عَلَى الْمَوْضِعِ الَّذِي قُلْتَ : إِنَّ اسْمِي يَكُونُ فيه</p>
+      <cite>(١مل ٨ : ٢٩)</cite>
+    </blockquote>
+
     <img class="lily-divider" src="lily-divider.webp" alt="">
 
     <!-- ============ BIRDS: after hero ============ -->
     <div class="bird-crossing">
-      <img class="flying-bird bird-lr" style="top:-8px; animation-duration:6.5s; animation-delay:0.3s;" src="bird_cut_2.png" alt="">
-      <img class="flying-bird bird-rl" style="top:22px; animation-duration:8.2s; animation-delay:1.6s;" src="bird_cut_7.png" alt="">
+      <img class="flying-bird bird-lr" style="top:6px; animation-duration:6.5s; animation-delay:0.3s;" src="bird_cut_2.png" alt="">
+      <img class="flying-bird bird-rl" style="top:30px; animation-duration:8.2s; animation-delay:1.6s;" src="bird_cut_7.png" alt="">
     </div>
 
     <!-- ============ SAVE THE DATE SECTION ============ -->
-    <div class="venue-section reveal" id="saveTheDateSection">
+    <div class="venue-section" id="saveTheDateSection">
       <img class="lily-corner" src="lily-corner.webp" alt="">
-      <svg class="venue-icon reveal-child" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+      <svg class="venue-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
         <rect x="3" y="4.5" width="18" height="16" rx="2"/>
         <path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>
         <path d="M12 13.5l1.8 1.8 3.2-3.6"/>
       </svg>
-      <h2 class="venue-title reveal-child">Save The Date</h2>
-      <p class="venue-name reveal-child" style="margin-bottom:4px;">Tarneem &amp; Gerges</p>
-      <p class="venue-name reveal-child" style="margin-bottom:6px;">Monday, 1st of February, 2027</p>
-      <p class="std-time reveal-child" style="margin-bottom:18px;">5:00 <span>PM</span></p>
-      <a class="venue-btn reveal-child" id="addToCalendarBtn" href="#">Add To Calendar</a>
+      <h2 class="venue-title">Save The Date</h2>
+      <p class="venue-name" style="margin-bottom:4px;">Gerges &amp; Tarneem</p>
+      <p class="venue-name" style="margin-bottom:6px;">Monday, 1 February 2027</p>
+      <div class="times"><div><span>Reception</span><b>5:00 PM</b></div><i></i><div><span>Ceremony</span><b>6:00 PM</b></div></div>
+      <a class="venue-btn" id="addToCalendarBtn" href="#">Add To Calendar</a>
     </div>
 
     <div class="divider divider-anim" style="margin-top:34px; margin-bottom:30px;">
@@ -1176,24 +1327,25 @@
 
     <!-- ============ BIRDS: between Save The Date and Timeline ============ -->
     <div class="bird-crossing">
-      <img class="flying-bird bird-rl" style="top:-6px; animation-duration:7.5s; animation-delay:0s;" src="bird_cut_6.png" alt="">
-      <img class="flying-bird bird-lr" style="top:20px; animation-duration:6.9s; animation-delay:1.1s;" src="bird_cut_3.png" alt="">
+      <img class="flying-bird bird-rl" style="top:6px; animation-duration:7.5s; animation-delay:0s;" src="bird_cut_6.png" alt="">
+      <img class="flying-bird bird-lr" style="top:30px; animation-duration:6.9s; animation-delay:1.1s;" src="bird_cut_3.png" alt="">
     </div>
 
     <!-- ============ TIMELINE SECTION ============ -->
-    <div class="timeline-section reveal" id="timelineSection">
-      <svg class="venue-icon reveal-child" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+    <div class="timeline-section" id="timelineSection">
+      <svg class="venue-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="9"/>
         <path d="M12 7v5l3.2 2"/>
       </svg>
-      <h2 class="venue-title reveal-child">Wedding Day</h2>
-      <p class="venue-city reveal-child" style="margin-bottom:8px;">Please Be There From 5:00 PM</p>
+      <h2 class="venue-title">Wedding Day</h2>
+      <p class="venue-city" style="margin-bottom:8px;">Reception 5:00 PM · Ceremony 6:00 PM</p>
 
       <div class="timeline-wrap">
         <div class="timeline-track"></div>
         <div class="timeline-fill" id="timelineFill"></div>
 
         <div class="timeline-item side-right" id="tl-1">
+          <svg class="tl-icon" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M8 17H14.500L17.500 12.500H28.500L31.500 17H39Q43 17 43 21V36Q43 40 39 40H8Q4 40 4 36V21Q4 17 8 17Z"/><path pathLength="1" d="M9 17V14.500H13V17"/><path class="thin" pathLength="1" d="M4 23H13.500M32.500 23H43M4 35H13M33 35H43"/><circle pathLength="1" cx="23" cy="28.5" r="9"/><circle class="thin" pathLength="1" cx="23" cy="28.5" r="5.8"/><path class="thin" pathLength="1" d="M20.500 27Q21.200 25.500 23 25.200"/><path pathLength="1" d="M35.500 20H39"/><path class="fill" d="M38.500 12.500C33.500 9.500 34.500 5.800 36.800 5.800C38 5.800 38.500 7.200 38.500 7.200C38.500 7.200 39 5.800 40.200 5.800C42.500 5.800 43.500 9.500 38.500 12.500Z"/></svg>
           <div class="timeline-dot"></div>
           <div class="timeline-content">
             <p class="timeline-date">5:00 PM</p>
@@ -1203,6 +1355,7 @@
         </div>
 
         <div class="timeline-item side-left" id="tl-2">
+          <svg class="tl-icon" viewBox="0 0 48 48" aria-hidden="true"><path transform="rotate(0 24 18)" pathLength="1" d="M24 18C19 14 18.500 6.500 24 5C29.500 6.500 29 14 24 18Z"/><path transform="rotate(72 24 18)" pathLength="1" d="M24 18C19 14 18.500 6.500 24 5C29.500 6.500 29 14 24 18Z"/><path transform="rotate(144 24 18)" pathLength="1" d="M24 18C19 14 18.500 6.500 24 5C29.500 6.500 29 14 24 18Z"/><path transform="rotate(216 24 18)" pathLength="1" d="M24 18C19 14 18.500 6.500 24 5C29.500 6.500 29 14 24 18Z"/><path transform="rotate(288 24 18)" pathLength="1" d="M24 18C19 14 18.500 6.500 24 5C29.500 6.500 29 14 24 18Z"/><circle pathLength="1" cx="24" cy="18" r="2.6"/><path pathLength="1" d="M24 32V44"/><path pathLength="1" d="M24 41C17 42 12.500 38.500 11.500 33C18 32.500 23 35.500 24 41ZM24 41C31 42 35.500 38.500 36.500 33C30 32.500 25 35.500 24 41Z"/><path class="thin" pathLength="1" d="M15 35.500L22 40M33 35.500L26 40"/></svg>
           <div class="timeline-dot"></div>
           <div class="timeline-content">
             <p class="timeline-date">5:30 PM</p>
@@ -1212,10 +1365,11 @@
         </div>
 
         <div class="timeline-item side-right" id="tl-3">
+          <svg class="tl-icon" viewBox="0 0 48 48" aria-hidden="true"><circle pathLength="1" cx="17.5" cy="31" r="12"/><circle class="thin" pathLength="1" cx="17.5" cy="31" r="9.3"/><circle pathLength="1" cx="30.5" cy="31" r="12"/><circle class="thin" pathLength="1" cx="30.5" cy="31" r="9.3"/><path pathLength="1" d="M25.500 14L29 9.500H36L39.500 14L32.500 20.500Z"/><path class="thin" pathLength="1" d="M25.500 14H39.500M29 9.500L30 14L32.500 20.500L35 14L36 9.500M30 14L32.500 9.500L35 14"/><path class="thin" pathLength="1" d="M32.500 3V6M23.500 6L26 8.500M41.500 6L39 8.500"/><path class="fill" d="M7 9Q7.600 12.400 11 13Q7.600 13.600 7 17Q6.400 13.600 3 13Q6.400 12.400 7 9Z"/></svg>
           <div class="timeline-dot"></div>
           <div class="timeline-content">
             <p class="timeline-date">6:00 PM</p>
-            <h3 class="timeline-event">Wedding Time</h3>
+            <h3 class="timeline-event">Wedding Ceremony</h3>
             <p class="timeline-desc">The celebration begins</p>
           </div>
         </div>
@@ -1224,74 +1378,69 @@
 
     <!-- ============ BIRDS: between Timeline and Venue ============ -->
     <div class="bird-crossing">
-      <img class="flying-bird bird-lr" style="top:-8px; animation-duration:6.8s; animation-delay:0.5s;" src="bird_cut_5.png" alt="">
-      <img class="flying-bird bird-rl" style="top:18px; animation-duration:7.6s; animation-delay:1.2s;" src="bird_cut_2.png" alt="">
+      <img class="flying-bird bird-lr" style="top:6px; animation-duration:6.8s; animation-delay:0.5s;" src="bird_cut_5.png" alt="">
+      <img class="flying-bird bird-rl" style="top:30px; animation-duration:7.6s; animation-delay:1.2s;" src="bird_cut_2.png" alt="">
     </div>
 
     <!-- ============ VENUE SECTION ============ -->
-    <div class="venue-section reveal">
+    <div class="venue-section">
 
-      <img class="church-art reveal-child" src="church.webp" alt="Kasr El Dobara Evangelical Church">
-      <h2 class="venue-title reveal-child">The Venue</h2>
-      <p class="venue-name reveal-child">Kasr El Dobara Evangelical Church</p>
-      <p class="venue-city reveal-child">5 Abdel Qader Hamza St, Downtown Cairo</p>
-      <a class="venue-btn reveal-child" href="https://maps.app.goo.gl/4cP49v78f5gY6mtn6?g_st=aw" target="_blank" rel="noopener">View Location</a>
+      <img class="church-art" src="church.webp" alt="Kasr El Dobara Evangelical Church">
+      <h2 class="venue-title">Wedding Ceremony</h2>
+      <p class="venue-time">6:00 PM</p>
+      <p class="venue-name">Kasr El Dobara Evangelical Church</p>
+      <p class="venue-city">5 Abdel Qader Hamza St, Downtown Cairo</p>
+      <a class="venue-btn" href="https://maps.app.goo.gl/4cP49v78f5gY6mtn6?g_st=aw" target="_blank" rel="noopener">View Location</a>
     </div>
 
     <!-- ============ BIRDS: between Venue and Gallery ============ -->
     <div class="bird-crossing">
-      <img class="flying-bird bird-rl" style="top:-6px; animation-duration:7.2s; animation-delay:0.4s;" src="bird_cut_8.png" alt="">
-      <img class="flying-bird bird-lr" style="top:20px; animation-duration:6.7s; animation-delay:1.3s;" src="bird_cut_1.png" alt="">
+      <img class="flying-bird bird-rl" style="top:6px; animation-duration:7.2s; animation-delay:0.4s;" src="bird_cut_8.png" alt="">
+      <img class="flying-bird bird-lr" style="top:30px; animation-duration:6.7s; animation-delay:1.3s;" src="bird_cut_1.png" alt="">
     </div>
 
+    <div id="lightbox"><img alt="Tarneem &amp; Gerges"></div>
+    <div class="picker" id="picker" dir="rtl">اختار شكل الصور<div></div><span></span></div>
     <!-- ============ GALLERY SECTION ============ -->
-    <div class="gallery-section reveal" id="gallerySection">
-      <svg class="gallery-icon reveal-child" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+    <div class="gallery-section" id="gallerySection">
+      <svg class="gallery-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
         <rect x="3" y="4" width="18" height="16" rx="2"/>
         <circle cx="8.5" cy="9.5" r="1.5"/>
         <path d="M21 16l-5.5-5.5a1.5 1.5 0 0 0-2.1 0L5 19"/>
       </svg>
-      <h2 class="gallery-title reveal-child">Our Moments</h2>
-      <p class="gallery-sub reveal-child">A Few Memories Together</p>
+      <h2 class="gallery-title">Our Moments</h2>
+      <p class="gallery-sub">A Few Memories Together</p>
 
-      <div class="polaroid-stack reveal-child" id="polaroidStack" role="button" tabindex="0" aria-label="Next photo">
-        <figure class="polaroid"><img data-src="moment-01.jpg" alt="Tarneem &amp; Gerges" draggable="false"><figcaption>Save the date</figcaption></figure>
-        <figure class="polaroid"><img data-src="moment-02.jpg" alt="Tarneem &amp; Gerges" draggable="false"><figcaption>She said yes</figcaption></figure>
-        <figure class="polaroid"><img data-src="moment-03.jpg" alt="Tarneem &amp; Gerges" draggable="false"><figcaption>Us</figcaption></figure>
-        <figure class="polaroid"><img data-src="moment-04.jpg" alt="Tarneem &amp; Gerges" draggable="false"><figcaption>Barefoot</figcaption></figure>
-        <figure class="polaroid"><img data-src="moment-05.jpg" alt="Tarneem &amp; Gerges" draggable="false"><figcaption>Together</figcaption></figure>
-        <figure class="polaroid"><img data-src="moment-06.jpg" alt="Tarneem &amp; Gerges" draggable="false"><figcaption>Set sail</figcaption></figure>
-        <figure class="polaroid"><img class="wide" data-src="moment-07.jpg" alt="Tarneem &amp; Gerges" draggable="false"><figcaption>Happy place</figcaption></figure>
-        <figure class="polaroid"><img data-src="moment-08.jpg" alt="Tarneem &amp; Gerges" draggable="false"><figcaption>Adventures</figcaption></figure>
-        <figure class="polaroid"><img data-src="moment-09.jpg" alt="Tarneem &amp; Gerges" draggable="false"><figcaption>Date night</figcaption></figure>
-        <figure class="polaroid"><img data-src="moment-10.jpg" alt="Tarneem &amp; Gerges" draggable="false"><figcaption>Golden hour</figcaption></figure>
-        <figure class="polaroid"><img data-src="moment-11.jpg" alt="Tarneem &amp; Gerges" draggable="false"><figcaption>My safe place</figcaption></figure>
-        <figure class="polaroid"><img data-src="moment-12.jpg" alt="Tarneem &amp; Gerges" draggable="false"><figcaption>Just us two</figcaption></figure>
-        <figure class="polaroid"><img data-src="moment-13.jpg" alt="Tarneem &amp; Gerges" draggable="false"><figcaption>Forever view</figcaption></figure>
-        <figure class="polaroid"><img data-src="moment-14.jpg" alt="Tarneem &amp; Gerges" draggable="false"><figcaption>Dance with me</figcaption></figure>
-        <figure class="polaroid"><img data-src="moment-15.jpg" alt="Tarneem &amp; Gerges" draggable="false"><figcaption>And so it begins</figcaption></figure>
+      <div class="memory-line" id="memoryLine">
+        <figure class="polaroid"><img data-src="moment-01.jpg" alt="Gerges &amp; Tarneem" draggable="false"><figcaption>Save the date</figcaption></figure>
+        <figure class="polaroid"><img data-src="moment-02.jpg?v=2" alt="Gerges &amp; Tarneem" draggable="false"><figcaption>Dance with me</figcaption></figure>
+        <figure class="polaroid"><img data-src="moment-04.jpg" alt="Gerges &amp; Tarneem" draggable="false"><figcaption>Barefoot</figcaption></figure>
+        <figure class="polaroid"><img data-src="moment-05.jpg" alt="Gerges &amp; Tarneem" draggable="false"><figcaption>Together</figcaption></figure>
+        <figure class="polaroid"><img data-src="moment-11.jpg" alt="Gerges &amp; Tarneem" draggable="false"><figcaption>My safe place</figcaption></figure>
+        <figure class="polaroid"><img data-src="moment-12.jpg" alt="Gerges &amp; Tarneem" draggable="false"><figcaption>Just us two</figcaption></figure>
+        <figure class="polaroid"><img data-src="moment-13.jpg" alt="Gerges &amp; Tarneem" draggable="false"><figcaption>Forever view</figcaption></figure>
+        <figure class="polaroid"><img data-src="moment-14.jpg" alt="Gerges &amp; Tarneem" draggable="false"><figcaption>Sunset dance</figcaption></figure>
       </div>
-      <p class="gallery-hint reveal-child">Tap The Photo</p>
     </div>
 
     <!-- ============ BIRDS: between Gallery and RSVP ============ -->
     <div class="bird-crossing">
-      <img class="flying-bird bird-lr" style="top:-8px; animation-duration:7s; animation-delay:0.6s;" src="bird_cut_4.png" alt="">
-      <img class="flying-bird bird-rl" style="top:22px; animation-duration:7.9s; animation-delay:0.1s;" src="bird_cut_5.png" alt="">
+      <img class="flying-bird bird-lr" style="top:6px; animation-duration:7s; animation-delay:0.6s;" src="bird_cut_4.png" alt="">
+      <img class="flying-bird bird-rl" style="top:30px; animation-duration:7.9s; animation-delay:0.1s;" src="bird_cut_5.png" alt="">
     </div>
 
     <!-- ============ RSVP SECTION ============ -->
-    <div class="venue-section reveal" id="rsvpSection" style="padding-bottom:56px;">
+    <div class="venue-section" id="rsvpSection" style="padding-bottom:56px;">
       <img class="olive olive-l" src="olive-left.webp" alt=""><img class="olive olive-r" src="olive-right.webp" alt="">
-      <svg class="venue-icon reveal-child" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+      <svg class="venue-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
         <rect x="2.5" y="5" width="19" height="14" rx="1.5"/>
         <path d="M3 6.5l9 6.5 9-6.5"/>
       </svg>
-      <h2 class="venue-title reveal-child">RSVP</h2>
-      <p class="venue-time reveal-child">Kindly confirm your attendance</p>
-      <p class="venue-city reveal-child" style="margin-bottom:22px;">We can't wait to celebrate with you</p>
+      <h2 class="venue-title">RSVP</h2>
+      <p class="venue-time">Kindly confirm your attendance</p>
+      <p class="venue-city" style="margin-bottom:22px;">We can't wait to celebrate with you</p>
 
-      <form class="rsvp-form reveal-child" id="rsvpForm">
+      <form class="rsvp-form" id="rsvpForm">
         <div class="rsvp-field">
           <label for="rsvpName">Full Name</label>
           <input type="text" id="rsvpName" name="name" placeholder="Your full name" required>
@@ -1308,13 +1457,45 @@
 
         <div class="extra-guests" id="extraGuests"></div>
 
+        <button type="button" class="venue-btn rsvp-submit" id="nextStep">Next</button>
+
+        <div id="wishStep" hidden>
+        <div class="rsvp-field">
+          <label for="rsvpWish">Your Wishes</label>
+          <textarea id="rsvpWish" rows="3" maxlength="500" dir="rtl" placeholder="اكتب تهنئتك للعروسين…"></textarea>
+        </div>
+
+        <div class="rsvp-field">
+          <label>Or Draw Us Something</label>
+          <canvas id="drawPad" width="600" height="420" aria-label="Drawing pad"></canvas>
+          <div class="draw-tools" id="drawTools">
+            <button type="button" data-color="#6b4f18" style="background:#6b4f18" aria-label="Brown" aria-pressed="true"></button>
+            <button type="button" data-color="#c0392b" style="background:#c0392b" aria-label="Red" aria-pressed="false"></button>
+            <button type="button" data-color="#2b6ca3" style="background:#2b6ca3" aria-label="Blue" aria-pressed="false"></button>
+            <button type="button" data-color="#4b5d3a" style="background:#4b5d3a" aria-label="Green" aria-pressed="false"></button>
+            <button type="button" id="drawClear">Clear</button>
+          </div>
+        </div>
+
         <button type="submit" class="venue-btn rsvp-submit">Confirm Attendance</button>
+        </div>
         <p class="rsvp-status" id="rsvpStatus"></p>
       </form>
     </div>
 
+    <div class="closing">
+      <img src="closing.jpg" alt="Gerges &amp; Tarneem" loading="lazy">
+      <div class="closing-top"><h2>See you there</h2><p>Your presence completes our joy</p></div>
+      <div class="closing-bottom">
+        <img class="mono-closing" src="monogram.png" alt="">
+        <p class="c-names">Gerges &amp; Tarneem</p>
+        <p class="c-date">Monday, 1 February 2027<small>Reception 5:00 PM · Ceremony 6:00 PM</small></p>
+        <a href="https://maps.app.goo.gl/4cP49v78f5gY6mtn6?g_st=aw" target="_blank" rel="noopener">View Location</a>
+      </div>
+    </div>
+
     <!-- ============ FOOTER ============ -->
-    <footer class="site-footer reveal">
+    <footer class="site-footer">
       <img class="footer-logo" src="lovelink-logo.png" alt="Lovelink">
       <p class="footer-tagline">Invitation by Lovelink</p>
       <a class="footer-cta" href="https://wa.me/201099801995?text=Hi!%20I%27d%20like%20to%20create%20an%20invitation%20like%20this" target="_blank" rel="noopener">
@@ -1382,7 +1563,7 @@
     const video = document.getElementById('envelopeVideo');
     video.playbackRate = 2.8;
     const poster = document.getElementById('poster');
-    const btn = document.getElementById('skipBtn');
+    const btn = document.getElementById('openBtn');
     const btnWrap = document.getElementById('btnWrap');
     const stage = document.getElementById('stage');
     const heroSection = document.getElementById('heroSection');
@@ -1407,16 +1588,6 @@
       startMusic();
     }, { once: true });
 
-    // Fallback: some mobile browsers block audio autoplay until a real
-    // user gesture, so start the song on the first tap/click as well.
-    document.body.addEventListener('touchstart', () => {
-      if (video.paused) video.play();
-      startMusic();
-    }, { once: true });
-
-    document.body.addEventListener('click', () => {
-      startMusic();
-    }, { once: true });
 
     let moved = false;
     function goToInvitation() {
@@ -1433,9 +1604,20 @@
       setTimeout(() => { stage.style.display = 'none'; }, 950);
 
       startCountdown();
+      requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
     }
 
-    btn.addEventListener('click', goToInvitation);
+    // one tap anywhere on the envelope opens it and starts the song
+    let opened = false;
+    stage.addEventListener('click', () => {
+      if (opened) return;
+      opened = true;
+      btnWrap.classList.add('hidden');
+      startMusic();
+      const p = video.play();
+      if (p && p.catch) p.catch(goToInvitation);
+      setTimeout(goToInvitation, 6000); // safety net if the video stalls
+    });
     // start fading while the last ~2.4s of the video are still playing
     (function watchEnd() {
       if (moved) return;
@@ -1449,14 +1631,13 @@
       const btn = document.getElementById('addToCalendarBtn');
       if (!btn) return;
 
-      const title = encodeURIComponent("Tarneem & Gerges's Wedding");
+      const title = encodeURIComponent("Gerges & Tarneem's Wedding");
       const details = encodeURIComponent("We can't wait to celebrate with you!");
       const location = encodeURIComponent('Kasr El Dobara Evangelical Church, Cairo, Egypt');
-      // Only a start time is set — no end time, since the reception's
-      // finish time isn't fixed/announced.
       const start = '20270201T170000';
+      const end = '20270201T210000';
 
-      const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${start}/${start}&details=${details}&location=${location}&ctz=Africa/Cairo`;
+      const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${start}/${end}&details=${details}&location=${location}&ctz=Africa/Cairo`;
 
       btn.href = gcalUrl;
       btn.target = '_blank';
@@ -1501,6 +1682,7 @@
 
       function updateFill() {
         const rect = wrap.getBoundingClientRect();
+        if (!rect.height) return;
         const vh = window.innerHeight;
         const progress = (vh * 0.82 - rect.top) / rect.height;
         const clamped = Math.max(0, Math.min(1, progress));
@@ -1517,54 +1699,60 @@
       updateFill();
     })();
 
-    // ============ POLAROID STACK ============
-    (function setupPolaroids() {
-      const stack = document.getElementById('polaroidStack');
-      if (!stack) return;
-      const cards = Array.from(stack.querySelectorAll('.polaroid'));
-      const tilt = [0, -4, 3.5, -2, 5];
-      let busy = false, visible = false, timer;
-
-      function layout() {
-        cards.forEach((card, depth) => {
-          const img = card.querySelector('img');
-          if (depth < 6 && !img.src) img.src = img.dataset.src;
-          card.style.zIndex = cards.length - depth;
-          card.style.opacity = depth < 5 ? 1 : 0;
-          card.style.transform = 'rotate(' + (tilt[depth] || 0) + 'deg)';
+    // ============ OUR MOMENTS DESIGNS ============
+    (function setupMemories() {
+      const line = document.getElementById('memoryLine');
+      const picker = document.getElementById('picker');
+      if (!line) return;
+      const box = document.getElementById('lightbox');
+      const figs = [...line.querySelectorAll('.polaroid')];
+      figs.forEach(f => {
+        const img = f.querySelector('img'), inner = document.createElement('div'), ph = document.createElement('div');
+        inner.className = 'in'; ph.className = 'ph';
+        ph.append(img); inner.append(ph, f.querySelector('figcaption')); inner.insertAdjacentHTML('afterbegin', '<b></b>'.repeat(5)); f.append(inner);
+        img.loading = 'lazy'; img.src = img.dataset.src;
+      });
+      line.addEventListener('click', e => {
+        const card = e.target.closest('.polaroid');
+        if (!card) return;
+        box.firstElementChild.src = card.querySelector('img').src;
+        box.classList.add('open');
+      });
+      box.addEventListener('click', () => box.classList.remove('open'));
+      const names = ['شريط الفيلم', 'أقواس الورد', 'من رسمة لصورة', 'براويز الورد', 'حيطة البراويز', 'من الظرف'];
+      const ids = [1, 2, 4, 5, 6, 7];
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+      let waiting;
+      function paint() {
+        waiting = false;
+        const h = innerHeight;
+        figs.forEach(f => {
+          const r = f.getBoundingClientRect();
+          const env = line.classList.contains('d7');
+          const t = clamp((h * (env ? .66 : .96) - r.top) / (h * (env ? .62 : .62)), 0, 1);
+          f.style.setProperty('--p', calm ? 1 : (t * t * (3 - 2 * t)).toFixed(3));
+          f.style.setProperty('--q', calm ? 0 : clamp((r.top + r.height / 2 - h / 2) / h, -1, 1).toFixed(3));
         });
       }
-
-      function schedule() {
-        clearTimeout(timer);
-        if (visible && !document.hidden) timer = setTimeout(next, 3500);
-      }
-
-      function next() {
-        if (busy) return;
-        busy = true;
-        clearTimeout(timer);
-        const top = cards[0];
-        top.classList.add('fly');
-        setTimeout(() => {
-          cards.push(cards.shift());
-          top.classList.remove('fly');
-          layout();
-          busy = false;
-          schedule();
-        }, 550);
-      }
-
-      stack.addEventListener('click', next);
-      stack.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); }
+      const queue = () => { if (!waiting) { waiting = true; requestAnimationFrame(paint); } };
+      const buttons = names.map((n, i) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = ids[i]; b.setAttribute('aria-label', n);
+        b.onclick = () => { use(i); picker.scrollIntoView({ behavior: 'smooth' }); };
+        picker.querySelector('div').append(b);
+        return b;
       });
-      document.addEventListener('visibilitychange', schedule);
-      new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting;
-        schedule();
-      }, { threshold: 0.5 }).observe(stack);
-      layout();
+      function use(i) {
+        line.className = 'memory-line d' + ids[i];
+        buttons.forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+        picker.querySelector('span').textContent = names[i];
+        paint();
+      }
+      addEventListener('scroll', queue, { passive: true });
+      addEventListener('resize', () => { queue(); });
+      if ('ResizeObserver' in window) new ResizeObserver(() => { queue(); }).observe(line);
+      use(0);
     })();
 
     // ============ SCROLL PROGRESS ============
@@ -1587,7 +1775,7 @@
           revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.18, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0.2, rootMargin: '0px 0px -18% 0px' });
 
     revealEls.forEach((el) => revealObserver.observe(el));
 
@@ -1667,8 +1855,61 @@
 
     renderExtraGuests();
 
+    const pad = document.getElementById('drawPad');
+    const ctx = pad.getContext('2d');
+    let drawing = false, hasDrawing = false, ink = '#6b4f18';
+    function clearPad() {
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, pad.width, pad.height);
+      hasDrawing = false;
+    }
+    function point(e) {
+      const r = pad.getBoundingClientRect();
+      return [(e.clientX - r.left) * pad.width / r.width, (e.clientY - r.top) * pad.height / r.height];
+    }
+    function stroke(e) {
+      ctx.lineTo(...point(e));
+      ctx.stroke();
+      hasDrawing = true;
+    }
+    pad.addEventListener('pointerdown', e => {
+      drawing = true;
+      pad.setPointerCapture(e.pointerId);
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 7;
+      ctx.lineCap = ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(...point(e));
+      stroke(e);
+    });
+    pad.addEventListener('pointermove', e => { if (drawing) stroke(e); });
+    ['pointerup', 'pointercancel'].forEach(t => pad.addEventListener(t, () => drawing = false));
+    document.getElementById('drawTools').addEventListener('click', e => {
+      if (!e.target.dataset.color) return;
+      ink = e.target.dataset.color;
+      document.querySelectorAll('#drawTools [data-color]').forEach(b => b.setAttribute('aria-pressed', b === e.target));
+    });
+    document.getElementById('drawClear').addEventListener('click', clearPad);
+    rsvpForm.addEventListener('reset', clearPad);
+    clearPad();
+
+    const wishStep = document.getElementById('wishStep');
+    const nextStep = document.getElementById('nextStep');
+    function showWishes(show) { wishStep.hidden = !show; nextStep.hidden = show; }
+    function goNext() {
+      const names = ['شريط الفيلم', 'أقواس الورد', 'من رسمة لصورة', 'براويز الورد', 'حيطة البراويز', 'من الظرف'];
+      const ids = [1, 2, 4, 5, 6, 7];
+      const ok = names.every(i => i.value.trim());
+      rsvpStatus.classList.toggle('error', !ok);
+      rsvpStatus.textContent = ok ? '' : 'Please fill in your name and your guests’ names.';
+      if (ok) showWishes(true);
+    }
+    nextStep.addEventListener('click', goNext);
+    rsvpForm.addEventListener('reset', () => showWishes(false));
+
     rsvpForm.addEventListener('submit', async function (e) {
       e.preventDefault();
+      if (wishStep.hidden) { goNext(); return; }
 
       const name = document.getElementById('rsvpName').value.trim();
       const extraNames = Array.from(extraGuests.querySelectorAll('input'))
@@ -1686,7 +1927,7 @@
         return;
       }
 
-      const submitBtn = rsvpForm.querySelector('.rsvp-submit');
+      const submitBtn = rsvpForm.querySelector('[type="submit"]');
       submitBtn.disabled = true;
 
       try {
@@ -1695,11 +1936,12 @@
           p_guest_name: name,
           p_attending: true,
           p_guest_count: guestCount,
-          p_message: extraNames.length ? ('Guests: ' + extraNames.join(', ')) : null
+          p_message: [extraNames.length ? 'Guests: ' + extraNames.join(', ') : '', document.getElementById('rsvpWish').value.trim()].filter(Boolean).join('\n') || null,
+          p_drawing: hasDrawing ? pad.toDataURL('image/jpeg', 0.8) : null
         });
 
         rsvpStatus.classList.remove('error');
-        rsvpStatus.textContent = 'Online RSVP is not active yet. Please confirm with Tarneem or Gerges directly.';
+        rsvpStatus.textContent = 'Online RSVP is not active yet. Please confirm with Gerges or Tarneem directly.';
         rsvpForm.reset();
         guestCount = 1;
         guestCountEl.textContent = guestCount;
@@ -1711,6 +1953,74 @@
         submitBtn.disabled = false;
       }
     });
+    // ============ FOOTER SPOTLIGHT ============
+    // Once "See you there" is on screen, glide to the end. A touch takes control back.
+    (function () {
+      const foot = document.querySelector('.site-footer');
+      const title = document.querySelector('.closing-top h2');
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let lastY = 0, down = true, touching = false, done = false, timer;
+      const end = () => document.documentElement.scrollHeight - window.innerHeight;
+      function glide() {
+        window.scrollTo({ top: end(), behavior: 'smooth' });
+      }
+      function settle() {
+        clearTimeout(timer);
+        if (done || calm || !moved) return;
+        timer = setTimeout(() => {
+          if (touching || !down || title.getBoundingClientRect().top > window.innerHeight * 0.65) return;
+          done = true;
+          glide();
+        }, 120);
+      }
+      window.addEventListener('scroll', () => {
+        down = window.scrollY >= lastY;
+        lastY = window.scrollY;
+        settle();
+      }, { passive: true });
+      window.addEventListener('touchstart', () => { touching = true; clearTimeout(timer); }, { passive: true });
+      ['touchend', 'touchcancel'].forEach(t => window.addEventListener(t, () => { touching = false; settle(); }, { passive: true }));
+      new IntersectionObserver((e, o) => {
+        if (e[0].isIntersecting) { foot.classList.add('pop'); o.disconnect(); }
+      }, { threshold: 0.4 }).observe(foot);
+    })();
+    // ============ ENTRANCE ANIMATIONS ============
+    (function () {
+      if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const plan = {
+        down: '.mono-hero',
+        up: '.hero-label, .hero-names, .hero-date, .hero-text .divider, .countdown-label, .count-box, .verse p, .verse cite, ' +
+            '.venue-icon, .venue-title, .venue-name, .times, .venue-btn:not(.rsvp-submit), .venue-time, .venue-city, ' +
+            '.gallery-icon, .gallery-title, .gallery-sub, .rsvp-field:not(#wishStep .rsvp-field), #nextStep, ' +
+            '.closing-top h2, .closing-top p, .c-names, .c-date, .closing-bottom a',
+        open: '.lily-divider',
+        zoom: '.church-art, .mono-closing',
+        fade: '.lily-corner, .olive'
+      };
+      const seen = new IntersectionObserver(function (entries) {
+        entries.filter(e => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
+          .forEach(function (e, i) {
+            const el = e.target;
+            seen.unobserve(el);
+            el.style.animationDelay = Math.min(i * 0.11, 0.7) + (el.closest('.hero-photo') ? 0.35 : 0) + 's';
+            el.classList.add('a-in');
+            // hand the element back to its normal styles once it has arrived
+            el.addEventListener('animationend', function done(ev) {
+              if (ev.target !== el) return;
+              el.removeEventListener('animationend', done);
+              el.removeAttribute('data-a');
+              el.classList.remove('a-in');
+              el.style.animationDelay = '';
+            });
+          });
+      }, { rootMargin: '0px 0px -18% 0px', threshold: 0.2 });
+      document.documentElement.classList.add('anim');
+      Object.keys(plan).forEach(type => document.querySelectorAll(plan[type]).forEach(el => {
+        el.dataset.a = type;
+        seen.observe(el);
+      }));
+    })();
   </script>
 
 </body>
