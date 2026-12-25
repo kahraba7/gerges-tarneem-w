@@ -1260,6 +1260,12 @@
   input,textarea,select{font-size:max(16px,1em)!important}
   #bookName{font-size:22px!important}
 </style>
+<style>
+  .attend{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .attend button{min-height:48px;padding:8px;border-radius:12px;border:1.5px solid #e3dbc9;background:#fff;color:#3a3226;font:13px 'Poppins',sans-serif;cursor:pointer}
+  .attend button[aria-pressed="true"]{border-color:var(--gold);background:var(--gold);color:#fff}
+  #countField[hidden],#extraGuests[hidden]{display:none}
+</style>
 </head>
 <body class="intro-active">
 
@@ -1451,6 +1457,14 @@
         </div>
 
         <div class="rsvp-field">
+          <label>Will you attend?</label>
+          <div class="attend" id="attend" role="group" aria-label="Will you attend?">
+            <button type="button" data-v="yes" aria-pressed="true">Joyfully Accept</button>
+            <button type="button" data-v="no" aria-pressed="false">Regretfully Decline</button>
+          </div>
+        </div>
+
+        <div class="rsvp-field" id="countField">
           <label>Number of Guests</label>
           <div class="guest-stepper">
             <button type="button" class="stepper-btn" id="guestMinus" aria-label="Decrease guests">−</button>
@@ -1846,40 +1860,36 @@
     revealEls.forEach((el) => revealObserver.observe(el));
 
     // ============ RSVP FORM ============
-    // Backend: NOT CONNECTED YET. The previous Supabase project/keys here
-    // belonged to a different invitation and have been removed. Wire up
-    // this invitation's own backend later, then restore a real
-    // supabaseRpc()-style call inside the submit handler below.
-    const SUPABASE_URL = '';
-    const SUPABASE_KEY = '';
-    const INVITATION_SLUG = '';
+    // Lovelink backend (Supabase): attendance and the shared guest book.
+    const SUPABASE_URL = 'https://bxqciznzcftrixpjfggu.supabase.co';
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ4cWNpem56Y2Z0cml4cGpmZ2d1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc3ODQxMjMsImV4cCI6MjEwMzM2MDEyM30.4d6QtEQSSGbCVElE0oQyctQXJKUV3LwUrm_CWp0_oI8';
+    const INVITATION_SLUG = 'gerges-tarneem';
 
-    async function supabaseRpc(fn, body) {
-      // TODO: connect this invitation's own backend, then re-enable the
-      // fetch() call below (currently a no-op placeholder).
-      console.warn('RSVP backend not connected yet — submission not sent.', fn, body);
-      return null;
-    }
-
-    // Saves the attendance to the "rsvps" table (see guestbook.sql).
-    // Returns false while the backend is not connected.
-    async function saveRsvp() {
-      if (!SUPABASE_URL || !SUPABASE_KEY) return false;
-      const row = {
-        name: document.getElementById('rsvpName').value.trim(),
-        guests: guestCount,
-        guest_names: Array.from(extraGuests.querySelectorAll('input')).map(i => i.value.trim()).filter(Boolean).join(', ')
-      };
-      const key = JSON.stringify(row);
-      try { if (localStorage.getItem('gt-rsvp') === key) return true; } catch (e) {}
-      const r = await fetch(SUPABASE_URL + '/rest/v1/rsvps', {
-        method: 'POST',
-        headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
-        body: key
+    // Saves the attendance once; the same answer is not sent twice from this device.
+    let pendingRsvp = null;
+    function saveRsvp() {
+      const names = Array.from(extraGuests.querySelectorAll('input')).map(i => i.value.trim()).filter(Boolean);
+      const body = JSON.stringify({
+        p_slug: INVITATION_SLUG,
+        p_guest_name: document.getElementById('rsvpName').value.trim(),
+        p_attending: attending,
+        p_guest_count: attending ? guestCount : 1,
+        p_message: (attending && names.join('، ')) || null,
+        p_table_number: null
       });
-      if (!r.ok) throw new Error(r.status);
-      try { localStorage.setItem('gt-rsvp', key); } catch (e) {}
-      return true;
+      try { if (localStorage.getItem('gt-rsvp') === body) return Promise.resolve(true); } catch (e) {}
+      if (pendingRsvp && pendingRsvp.body === body) return pendingRsvp.done;
+      const done = fetch(SUPABASE_URL + '/rest/v1/rpc/submit_rsvp', {
+        method: 'POST',
+        headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' },
+        body: body
+      }).then(r => {
+        if (!r.ok) throw new Error(r.status);
+        try { localStorage.setItem('gt-rsvp', body); } catch (e) {}
+        return true;
+      }).finally(() => { pendingRsvp = null; });
+      pendingRsvp = { body: body, done: done };
+      return done;
     }
 
     const rsvpForm = document.getElementById('rsvpForm');
@@ -1892,6 +1902,15 @@
     const MIN_GUESTS = 1;
     const MAX_GUESTS = 10;
     let guestCount = 1;
+    let attending = true;
+    function setAttend(v) {
+      attending = v;
+      document.querySelectorAll('#attend button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.v === 'yes') === v));
+      document.getElementById('countField').hidden = extraGuests.hidden = !v;
+      rsvpForm.querySelector('[type="submit"]').textContent = v ? 'Confirm Attendance' : 'Send Apology';
+    }
+    document.querySelectorAll('#attend button').forEach(b => b.addEventListener('click', () => setAttend(b.dataset.v === 'yes')));
+    rsvpForm.addEventListener('reset', () => setAttend(true));
 
     function renderExtraGuests() {
       // keep values already typed when possible
@@ -2058,7 +2077,7 @@
         return;
       }
 
-      if (extraNames.some(n => !n)) {
+      if (attending && extraNames.some(n => !n)) {
         rsvpStatus.textContent = 'Please fill in the names of all your guests.';
         rsvpStatus.classList.add('error');
         return;
@@ -2070,7 +2089,7 @@
       try {
         const sent = await saveRsvp();
         rsvpStatus.classList.remove('error');
-        rsvpStatus.textContent = sent ? 'Thank you, your attendance is confirmed!' : 'Online RSVP is not active yet. Please confirm with Gerges or Tarneem directly.';
+        rsvpStatus.textContent = sent ? (attending ? 'Thank you, your attendance is confirmed!' : 'Thank you for letting us know. You will be missed!') : 'Online RSVP is not active yet. Please confirm with Gerges or Tarneem directly.';
         rsvpForm.reset();
         guestCount = 1;
         guestCountEl.textContent = guestCount;
@@ -2192,34 +2211,34 @@
       document.querySelectorAll('.album-back').forEach(b => b.addEventListener('click', back));
 
       // ---------- GUEST BOOK ----------
-      // With SUPABASE_URL and SUPABASE_KEY filled in above, everyone reads and
-      // writes the shared "guestbook" table (see guestbook.sql). Until then,
-      // messages stay on this device only.
+      // Shared guest book: every visitor reads and adds messages through Supabase
+      // functions; nobody can edit them (only the couple's admin can delete).
       const $ = id => document.getElementById(id);
       const KEY = 'gt-guestbook-list';
-      const remote = !!(SUPABASE_URL && SUPABASE_KEY);
+      const remote = true;
       let entries = [], index = 0;
       function local() {
         try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; }
       }
       async function loadEntries() {
         if (!remote) return local();
-        const r = await fetch(SUPABASE_URL + '/rest/v1/guestbook?select=name,message,drawing&order=created_at.desc&limit=200',
-          { headers: { apikey: SUPABASE_KEY } });
-        if (!r.ok) throw new Error(r.status);
-        return (await r.json()).reverse();
-      }
-      async function saveEntry(entry) {
-        if (!remote) {
-          try { localStorage.setItem(KEY, JSON.stringify(local().concat(entry))); } catch (e) {}
-          return;
-        }
-        const r = await fetch(SUPABASE_URL + '/rest/v1/guestbook', {
+        const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/get_guestbook', {
           method: 'POST',
-          headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
-          body: JSON.stringify(entry)
+          headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_slug: INVITATION_SLUG })
         });
         if (!r.ok) throw new Error(r.status);
+        return await r.json();
+      }
+      // Saved to the shared book (also shown in the couple's admin).
+      async function saveEntry(entry) {
+        const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/submit_guestbook', {
+          method: 'POST',
+          headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_slug: INVITATION_SLUG, p_name: entry.name, p_message: entry.message, p_drawing: entry.drawing })
+        });
+        if (!r.ok) throw new Error(r.status);
+        try { localStorage.setItem(KEY, JSON.stringify(local().concat(entry))); } catch (e) {}
       }
       function write() {
         $('bookWrite').hidden = false;
@@ -2298,7 +2317,7 @@
         $('bookName').value = $('rsvpName').value.trim();
         $('bookStatus').textContent = '';
         $('bookRsvp').textContent = '';
-        $('bookWho').textContent = 'This also confirms attendance for ' + guestCount + (guestCount === 1 ? ' guest' : ' guests');
+        $('bookWho').textContent = attending ? 'This also confirms attendance for ' + guestCount + (guestCount === 1 ? ' guest' : ' guests') : 'This also sends your apology for not attending';
         open('guestbook');
         write();
         try {
@@ -2325,9 +2344,9 @@
           read(entries.length - 1);
           try {
             $('bookRsvp').textContent = await saveRsvp()
-              ? '✓ Attendance confirmed: ' + $('rsvpName').value.trim() + ' (' + guestCount + ')'
+              ? attending ? '✓ Attendance confirmed: ' + $('rsvpName').value.trim() + ' (' + guestCount + ')' : '✓ Your apology was sent'
               : 'Online RSVP is not active yet. Please confirm with Gerges or Tarneem directly.';
-          } catch (e) { $('bookRsvp').textContent = 'Your message was added, but the RSVP was not sent. Please press Confirm Attendance.'; }
+          } catch (e) { $('bookRsvp').textContent = 'Your message was added, but your reply was not sent. Please go back and send it.'; }
           window.scrollTo({ top: 0, behavior: 'smooth' });
         } catch (e) { $('bookStatus').textContent = 'Could not send your message. Please try again.'; }
         $('bookAdd').disabled = false;

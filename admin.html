@@ -1,723 +1,278 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>RSVP Dashboard — Gerges &amp; Tarneem</title>
-<meta name="robots" content="noindex, nofollow">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  :root {
-    --burgundy: #9c7a2f;
-    --burgundy-dark: #6b4f18;
-    --gold: #c9a24b;
-    --gold-light: #e9d9a8;
-    --green: #4b5d3a;
-    --cream: #faf5ec;
-  }
-
-  html, body {
-    min-height: 100%;
-    background: var(--cream);
-    font-family: 'Poppins', 'Segoe UI', Tahoma, sans-serif;
-    color: #3a3226;
-  }
-
-  body {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  img { max-width: 100%; display: block; }
-
-  /* ============ LOGIN GATE ============ */
-  .gate {
-    min-height: 100dvh;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 32px 28px;
-    text-align: center;
-  }
-
-  .gate-logo {
-    width: 64px;
-    height: auto;
-    margin-bottom: 18px;
-    opacity: 0.92;
-  }
-
-  .gate-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 600;
-    font-size: 26px;
-    color: var(--burgundy);
-    margin-bottom: 4px;
-  }
-
-  .gate-sub {
-    font-size: 12.5px;
-    letter-spacing: 0.5px;
-    color: #8a8272;
-    margin-bottom: 26px;
-  }
-
-  .gate-form {
-    width: 100%;
-    max-width: 300px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .gate-input {
-    width: 100%;
-    padding: 14px 16px;
-    border-radius: 12px;
-    border: 1.5px solid #e3dbc9;
-    background: #fff;
-    font-family: 'Poppins', sans-serif;
-    font-size: 20px;
-    letter-spacing: 6px;
-    text-align: center;
-    color: var(--burgundy);
-    outline: none;
-    transition: border-color 0.2s ease;
-  }
-
-  .gate-input:focus { border-color: var(--gold); }
-
-  .gate-btn {
-    width: 100%;
-    padding: 13px 20px;
-    border: none;
-    border-radius: 30px;
-    background: var(--burgundy);
-    color: var(--cream);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-    box-shadow: 0 6px 14px -6px rgba(156, 122, 47, 0.55);
-  }
-
-  .gate-btn:active { transform: scale(0.97); }
-
-  .gate-error {
-    font-size: 12px;
-    color: var(--burgundy);
-    min-height: 16px;
-    letter-spacing: 0.3px;
-  }
-
-  .gate.hidden { display: none; }
-
-  /* ============ DASHBOARD SHELL ============ */
-  .dash { width: 100%; max-width: 560px; display: none; padding-bottom: 60px; }
-  .dash.show { display: block; }
-
-  .dash-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 20px 20px 16px;
-    border-bottom: 1px solid #e9e1d0;
-  }
-
-  .dash-logo { width: 38px; height: auto; flex-shrink: 0; }
-
-  .dash-header-text { flex: 1; min-width: 0; }
-
-  .dash-eyebrow {
-    font-size: 10px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--green);
-    margin-bottom: 2px;
-  }
-
-  .dash-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 600;
-    font-size: 20px;
-    color: var(--burgundy);
-    line-height: 1.15;
-  }
-
-  .logout-btn {
-    border: none;
-    background: transparent;
-    color: #8a8272;
-    font-size: 11px;
-    letter-spacing: 1px;
-    text-decoration: underline;
-    cursor: pointer;
-    padding: 6px;
-    flex-shrink: 0;
-  }
-
-  /* ============ STAT CARDS ============ */
-  .stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    padding: 20px;
-  }
-
-  .stat-card {
-    background: #fff;
-    border: 1px solid #ece3d1;
-    border-radius: 16px;
-    padding: 18px 14px;
-    text-align: center;
-  }
-
-  .stat-num {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 600;
-    font-size: 34px;
-    color: var(--burgundy);
-    line-height: 1;
-  }
-
-  .stat-label {
-    margin-top: 6px;
-    font-size: 10.5px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--green);
-  }
-
-  /* ============ ACTIONS ============ */
-  .actions-row {
-    display: flex;
-    gap: 10px;
-    padding: 0 20px 6px;
-  }
-
-  .action-btn {
-    flex: 1;
-    padding: 12px 10px;
-    border-radius: 30px;
-    border: 1.5px solid var(--burgundy);
-    background: transparent;
-    color: var(--burgundy);
-    font-size: 11.5px;
-    font-weight: 500;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: background 0.15s ease, color 0.15s ease;
-  }
-
-  .action-btn.primary {
-    background: var(--burgundy);
-    color: var(--cream);
-  }
-
-  .action-btn:active { transform: scale(0.98); }
-
-  /* ============ LIST SECTION ============ */
-  .list-section { padding: 22px 20px 0; }
-
-  .list-heading {
-    font-size: 10.5px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: #8a8272;
-    margin-bottom: 12px;
-  }
-
-  .empty-state {
-    text-align: center;
-    padding: 40px 20px;
-    color: #a89f8c;
-    font-size: 13px;
-    line-height: 1.6;
-  }
-
-  .rsvp-card {
-    background: #fff;
-    border: 1px solid #ece3d1;
-    border-radius: 14px;
-    padding: 14px 16px;
-    margin-bottom: 10px;
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
-  .rsvp-card-main { min-width: 0; flex: 1; }
-
-  .rsvp-name {
-    font-size: 14.5px;
-    font-weight: 600;
-    color: #3a3226;
-    margin-bottom: 3px;
-    word-break: break-word;
-  }
-
-  .rsvp-meta {
-    font-size: 12px;
-    color: var(--green);
-    letter-spacing: 0.3px;
-  }
-
-  .rsvp-guests {
-    font-size: 11.5px;
-    color: #8a8272;
-    margin-top: 4px;
-    line-height: 1.5;
-  }
-
-  .rsvp-tag {
-    display: inline-block;
-    font-size: 9px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--gold);
-    background: rgba(201, 162, 75, 0.12);
-    border-radius: 20px;
-    padding: 2px 8px;
-    margin-top: 6px;
-  }
-
-  .rsvp-side {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 8px;
-    flex-shrink: 0;
-  }
-
-  .rsvp-date {
-    font-size: 10px;
-    color: #b3ab99;
-    white-space: nowrap;
-  }
-
-  .delete-btn {
-    border: none;
-    background: transparent;
-    color: #c98a8a;
-    font-size: 16px;
-    cursor: pointer;
-    line-height: 1;
-    padding: 2px 4px;
-  }
-
-  /* ============ MODAL (manual add) ============ */
-  .modal-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(20, 15, 10, 0.55);
-    z-index: 50;
-    align-items: flex-end;
-    justify-content: center;
-  }
-
-  .modal-overlay.show { display: flex; }
-
-  .modal-sheet {
-    width: 100%;
-    max-width: 560px;
-    background: var(--cream);
-    border-radius: 22px 22px 0 0;
-    padding: 22px 22px 28px;
-    max-height: 88vh;
-    overflow-y: auto;
-    animation: sheetUp 0.25s ease;
-  }
-
-  @keyframes sheetUp {
-    from { transform: translateY(30px); opacity: 0; }
-    to { transform: translateY(0); opacity: 1; }
-  }
-
-  .modal-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 600;
-    font-size: 20px;
-    color: var(--burgundy);
-    margin-bottom: 16px;
-    text-align: center;
-  }
-
-  .field { margin-bottom: 14px; }
-
-  .field label {
-    display: block;
-    font-size: 11px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--green);
-    margin-bottom: 6px;
-  }
-
-  .field input, .field select {
-    width: 100%;
-    padding: 11px 12px;
-    border-radius: 10px;
-    border: 1.5px solid #e3dbc9;
-    background: #fff;
-    font-family: 'Poppins', sans-serif;
-    font-size: 14px;
-    color: #3a3226;
-    outline: none;
-  }
-
-  .field input:focus, .field select:focus { border-color: var(--gold); }
-
-  .guest-names-list { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
-
-  .modal-btn-row { display: flex; gap: 10px; margin-top: 18px; }
-
-  .modal-btn-row .action-btn { padding: 13px 10px; }
-
-  /* ============ FOOTER NOTE ============ */
-  .backend-note {
-    margin: 26px 20px 0;
-    padding: 12px 14px;
-    border-radius: 12px;
-    background: rgba(75, 93, 58, 0.08);
-    font-size: 11px;
-    line-height: 1.6;
-    color: var(--green);
-    text-align: center;
-  }
-
-  @media (min-width: 560px) {
-    .dash { border: 1px solid #ece3d1; margin-top: 24px; border-radius: 18px; overflow: hidden; }
-  }
-  .rsvp-guests { white-space: pre-line; }
-  .rsvp-drawing { width:100%; max-width:240px; margin:8px 0; border:1px solid #ece3d1; border-radius:8px; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <script>try{var t=localStorage.getItem("ui-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;if(localStorage.getItem("ui-lang")==="ar"){document.documentElement.lang="ar";document.documentElement.dir="rtl"}}catch(e){}</script>
+  <title>RSVP Dashboard</title>
+  <script charset="utf-8" src="config.js"></script>
+  <script>(function(){var W=window.WEDDING,L=W.locked||{};if(L.guests)W.features.guests=false;if(L.card)W.features.card=false;if(L.media)W.mediaApi='';})();</script>
+  <script charset="utf-8" src="card-design.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Alex+Brush&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css" />
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="t-rsvp" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/></symbol><symbol id="t-guests" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.5-3.2 3-5 6-5s5.5 1.8 6 5"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6M18 14.4c1.7.6 2.8 2 3 4.6"/></symbol><symbol id="t-media" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></symbol><symbol id="t-wa" viewBox="0 0 24 24"><path d="M3.8 20.2l1.3-4.1a8.4 8.4 0 1 1 3 3z" stroke-linejoin="round"/><path d="M9.2 8.3c-.5.3-.9.9-.8 1.6.4 2.8 2.9 5.3 5.7 5.7.7.1 1.3-.3 1.6-.8l.2-.8-2.1-1-.8.9c-1.3-.5-2.4-1.6-2.9-2.9l.9-.8-1-2.1z" fill="currentColor" stroke="none"/></symbol><symbol id="t-invite" viewBox="0 0 24 24"><path d="M21 3L10.5 13.5"/><path d="M21 3l-6.5 18-4-7.5L3 9.5z"/></symbol></defs></svg>
 
-  <!-- ============ PASSWORD GATE ============ -->
-  <div class="gate" id="gate">
-    <img class="gate-logo" src="lovelink-logo.png" alt="LoveLink">
-    <p class="gate-title">RSVP Dashboard</p>
-    <p class="gate-sub">Gerges &amp; Tarneem — Private Access</p>
-    <form class="gate-form" id="gateForm" autocomplete="off">
-      <input class="gate-input" id="gatePassword" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="••••" autocomplete="off">
-      <p class="gate-error" id="gateError"></p>
-      <button type="submit" class="gate-btn">Unlock</button>
-    </form>
-  </div>
+<script charset="utf-8" src="js/features.js"></script>
 
-  <!-- ============ DASHBOARD ============ -->
-  <div class="dash" id="dash">
-    <div class="dash-header">
-      <img class="dash-logo" src="lovelink-logo.png" alt="LoveLink">
-      <div class="dash-header-text">
-        <p class="dash-eyebrow">Gerges &amp; Tarneem</p>
-        <p class="dash-title">RSVP Dashboard</p>
+
+<!-- ══ LOGIN ══ -->
+<div id="login">
+  <div class="login-ctl"><button type="button" class="ibtn th-btn" aria-label="Theme"></button><button type="button" class="ibtn lg-btn" aria-label="Language"><span class="lg-o">EN</span><span class="lg-o">ع</span></button></div>
+  <img class="login-mono" src="monogram.png" alt="Monogram" />
+  <h1 class="login-title serif nm" dir="auto"></h1>
+  <p class="login-sub">RSVP Dashboard</p>
+  <form class="login-form" id="login-form">
+    <input class="login-input" id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off" aria-describedby="pin-err" />
+    <p id="pin-err" role="alert" hidden>Wrong PIN, try again.</p>
+    <label class="rem"><input type="checkbox" id="remember"><span>Remember me on this phone</span></label>
+    <button class="btn btn-primary" type="submit">Unlock</button>
+  </form>
+  <div class="foot login-foot"><img class="ll-logo" src="lovelink-logo.png" alt="Lovelink" /><span>Powered by Lovelink</span></div>
+</div>
+
+<!-- ══ DASHBOARD ══ -->
+<div id="app" hidden>
+  <header class="topbar">
+    <div class="ctl"><button type="button" class="ibtn th-btn" aria-label="Theme"></button><button type="button" class="ibtn lg-btn" aria-label="Language"><span class="lg-o">EN</span><span class="lg-o">ع</span></button></div>
+    <div class="brand">
+      <div>
+        <h1 class="serif nm" id="couple" dir="auto"></h1>
+        <div class="eyebrow cd" id="countdown" dir="auto">RSVP Dashboard</div>
       </div>
-      <button class="logout-btn" id="logoutBtn">Log Out</button>
+      <img src="monogram.png" alt="Monogram" />
     </div>
+  </header>
 
-    <div class="stats">
-      <div class="stat-card">
-        <div class="stat-num" id="statResponses">0</div>
-        <div class="stat-label">Responses</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num" id="statGuests">0</div>
-        <div class="stat-label">Total Guests</div>
-      </div>
+  <nav class="tabs" id="tabs"><span class="seal"></span>
+    <button class="tab active" data-tab="rsvp"><span class="ic"><svg class="ti" viewBox="0 0 24 24"><use href="#t-rsvp"/></svg><span class="badge" id="tab-count">0</span></span><span class="tl">RSVP</span></button>
+    <button class="tab" data-tab="book"><span class="ic"><svg class="ti" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg><span class="badge" id="tab-book" style="display:none">0</span></span><span class="tl">Messages</span></button>
+    <button class="tab" data-tab="guests"><span class="ic"><svg class="ti" viewBox="0 0 24 24"><use href="#t-guests"/></svg><span class="badge" id="tab-guests">0</span></span><span class="tl">Guests</span></button>
+    <button class="tab" data-tab="media"><span class="ic"><svg class="ti" viewBox="0 0 24 24"><use href="#t-media"/></svg><span class="badge" id="tab-media">0</span></span><span class="tl">Media</span></button>
+    <button class="tab" data-tab="invite"><span class="ic"><svg class="ti" viewBox="0 0 24 24"><use href="#t-invite"/></svg></span><span class="tl">Card</span></button>
+  </nav>
+
+  <div id="panel-rsvp">
+  <section class="stats rsvp-ring">
+    <div class="ring">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <circle class="arc wait" cx="100" cy="100" r="80" pathLength="100"/>
+        <circle class="arc yes" id="arc-yes" cx="100" cy="100" r="80" pathLength="100" stroke-dasharray="0 100"/>
+        <circle class="arc no" id="arc-no" cx="100" cy="100" r="80" pathLength="100" stroke-dasharray="0 100"/>
+      </svg>
+      <div class="ring-c"><b id="st-guests">0</b><span class="cd" id="st-guests-l">people coming</span></div>
     </div>
-
-    <div class="actions-row">
-      <button class="action-btn primary" id="addManualBtn">+ Add Manually</button>
-      <button class="action-btn" id="refreshBtn">Refresh</button>
+    <p class="rep-h"><b id="rep-t"></b><span id="rep-s"></span></p>
+    <div class="legend">
+      <div><b id="st-yes">0</b><span><i class="yes"></i><em>Accepted</em></span></div>
+      <div><b id="st-no">0</b><span><i class="no"></i><em>Declined</em></span></div>
+      <div><b id="st-wait">0</b><span><i class="wait"></i><em>Waiting</em></span></div>
     </div>
+    <div class="when" id="st-out" style="margin-top:12px" hidden></div>
+    <div class="ring-foot"><b id="st-rate">—</b><span id="st-rate-l">Reply Rate</span></div>
+  </section>
 
-    <div class="list-section">
-      <p class="list-heading" id="listHeading">All Responses</p>
-      <div id="rsvpList"></div>
-    </div>
-
-    <p class="backend-note">
-      Connected to the live RSVP database — this invitation's responses only.
-    </p>
+<div class="upd" id="last-upd" hidden><i></i><span></span></div>
+  <div class="gtools"><input id="r-search" placeholder="Search responses…" autocomplete="off" />
+    <button type="button" class="g-ic wa" id="add" aria-label="Record a reply" title="Record a reply"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></button>
+    <button type="button" class="g-ic" id="r-more" aria-label="More">⋯</button></div>
+  <div hidden><button type="button" id="refresh"></button><button type="button" id="r-csv"></button><button type="button" id="r-doc"></button><button type="button" id="summary"></button></div>
+  <div class="gfilters" id="r-filters"><button class="gf on" data-f="all">All <b id="rc-all">0</b></button><button class="gf" data-f="yes">Attending <b id="rc-yes">0</b></button><button class="gf" data-f="no">Declined <b id="rc-no">0</b></button></div>
+  <div class="count-row eyebrow" id="count-row">Responses 0</div>
+  <div class="list" id="list"></div>
   </div>
-
-  <!-- ============ MANUAL ADD MODAL ============ -->
-  <div class="modal-overlay" id="modalOverlay">
-    <div class="modal-sheet">
-      <p class="modal-title">Add Response Manually</p>
-      <form id="manualForm">
-        <div class="field">
-          <label for="manualName">Full Name</label>
-          <input type="text" id="manualName" placeholder="Guest full name" required>
-        </div>
-        <div class="field">
-          <label for="manualAttending">Attending?</label>
-          <select id="manualAttending">
-            <option value="yes">Yes, attending</option>
-            <option value="no">Not attending</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="manualGuestCount">Number Of Guests</label>
-          <select id="manualGuestCount">
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-            <option value="4">4</option>
-            <option value="5">5</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="manualMessage">Note (optional)</label>
-          <input type="text" id="manualMessage" placeholder="e.g. confirmed by phone, guest names...">
-        </div>
-        <div class="modal-btn-row">
-          <button type="button" class="action-btn" id="cancelManualBtn">Cancel</button>
-          <button type="submit" class="action-btn primary">Save</button>
-        </div>
-      </form>
+  <div id="panel-book" hidden><div id="book-list"></div></div>
+  <div id="panel-guests" hidden>
+    <button type="button" class="btn btn-primary g-open" id="g-open">Add Guest +</button>
+    <div class="overlay" id="g-add-ov"><section class="gadd sheet">
+      <div class="eyebrow" style="margin-bottom:14px">Add Guest &amp; Invitation Link</div>
+      <div class="field"><label for="lk-name">Guest name</label><input id="lk-name" placeholder="e.g. Ahmed &amp; Family" autocomplete="off" maxlength="200" enterkeyhint="done" onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('lk-add').click()}" /></div>
+      <div class="field"><label for="lk-lang">Invitation language</label><select id="lk-lang"><option value="en">English</option><option value="ar">العربية</option></select></div>
+      <div class="field" id="lk-grp-f" hidden><label><bdi class="en">Group (optional)</bdi><bdi class="ar">هما مين؟ (اختياري)</bdi></label><div class="gp-wrap" id="lk-grp"></div></div>
+      <button type="button" class="btn btn-primary" id="lk-add" style="width:100%">Add Guest +</button>
+      <button type="button" class="btn btn-outline" id="lk-close" style="width:100%;margin-top:8px">Cancel</button>
+    </section></div>
+    <p class="who-line" id="who-line"><span id="who-t"></span> · <button type="button" id="who-ch"></button></p>
+    <div class="who" id="g-who" hidden><span>Sending as</span><div class="seg"><button type="button" data-who="groom">Groom</button><button type="button" data-who="bride">Bride</button></div></div>
+    <div class="gtools"><input id="g-search" placeholder="Search guests…" autocomplete="off" /></div>
+    <div class="gfilters" id="g-filters"><button class="gf on" data-f="all">All <b id="fc-all">0</b></button><button class="gf" data-f="pending">Awaiting <b id="fc-pending">0</b></button><button class="gf" data-f="responded">Responded <b id="fc-responded">0</b></button><button class="gf" data-f="unsent">Not sent <b id="fc-unsent">0</b></button></div>
+    <p class="who-line" id="g-sum"></p>
+    <div class="prog two" hidden>
+      <div class="prog-t"><span>Sent</span><span id="g-sent-t">0</span></div><div class="prog-bar"><i id="g-sent"></i></div>
+      <div class="prog-t"><span>Replied</span><span id="g-prog-t">0%</span></div><div class="prog-bar"><i id="g-prog"></i></div>
     </div>
+    <div id="g-bar"><button type="button" class="gp" id="g-grp" hidden></button><button type="button" class="btn btn-outline g-queue" id="g-queue" hidden>Send one by one</button></div>
+    <p class="who-line"><button type="button" class="" id="g-copyall">Copy All</button></p>
+    <div class="count-row eyebrow" id="g-count">Guests 0</div>
+    <button type="button" class="btn btn-outline g-queue" id="g-tagall" hidden></button>
+    <div class="list" id="g-list"></div>
   </div>
+  <div id="panel-media" hidden>
+    <section class="actions">
+      <button class="btn btn-outline" id="m-refresh">Refresh</button>
+      <button class="btn btn-primary" id="m-select">Select</button>
+    </section>
+    <div class="m-err" id="m-err" hidden></div>
+    <div class="gfilters" id="m-filters"><button class="gf on" data-f="all">All <b id="mc-all">0</b></button><button class="gf" data-f="photo">Photos <b id="mc-photo">0</b></button><button class="gf" data-f="video">Videos <b id="mc-video">0</b></button><button class="gf" data-f="fav">Favorites <b id="mc-fav">0</b></button></div>
+    <div class="count-row eyebrow" id="m-count">Media 0</div>
+    <button type="button" class="btn btn-primary" id="m-dlfav" hidden>Download all</button>
+    <div class="m-grid" id="m-grid"></div>
+    <div class="m-more"><button class="btn btn-outline" id="m-more" hidden>Load more</button></div>
+  </div>
+  <div id="panel-invite" hidden>
+    <div class="iv-stage">
+      <button type="button" class="iv-arrow" data-step="-1" aria-label="Previous design">‹</button>
+      <div class="iv-prev"><canvas id="iv-canvas"></canvas></div>
+      <button type="button" class="iv-arrow" data-step="1" aria-label="Next design">›</button>
+    </div>
+    <div class="iv-which"><i></i><i></i><span id="iv-which"></span></div>
+    <section class="gadd">
+      <div class="eyebrow" style="margin-bottom:14px">Personal Invitation · PDF / Image</div>
+      <div class="field"><label for="iv-name">Guest name</label><input id="iv-name" list="iv-guests" placeholder="e.g. Mr. Omar Ali &amp; Family" autocomplete="off" /><datalist id="iv-guests"></datalist></div>
+      <div class="field"><label for="iv-phone">WhatsApp number (optional)</label><input id="iv-phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="off" /></div>
+      <div class="who"><span>Sending as</span><div class="seg"><button type="button" data-who="groom">Groom</button><button type="button" data-who="bride">Bride</button></div></div>
+      <div class="iv-two"><div class="field"><label>Language</label><div class="seg" id="iv-lang"><button type="button" class="on" data-v="ar">ع</button><button type="button" data-v="en">EN</button></div></div><div class="field"><label>Send as</label><div class="seg" id="iv-fmt"><button type="button" class="on" data-v="img">JPG</button><button type="button" data-v="pdf">PDF</button></div></div></div>
+      <div class="field" hidden><label>Design</label>
+        <div class="iv-designs" id="iv-designs"></div>
+      </div>
+      </section>
+    
+    <section class="actions iv-bar">
+      <button class="btn btn-outline" id="iv-dl" type="button" aria-label="Download">Download</button>
+      <button class="btn btn-primary" id="iv-wa" type="button" aria-label="WhatsApp"><svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#t-wa"/></svg><span>Send on WhatsApp</span></button>
+    </section>
+    <p class="iv-hint" style="padding:0 24px">On a phone, WhatsApp opens with the file already attached. On a computer the file is saved and the chat opens, so just attach it.</p>
+  </div>
+  <div class="lo-row"><button class="logout" id="logout">Log Out</button></div>
+  <footer class="foot"><img class="ll-logo" src="lovelink-logo.png" alt="Lovelink" /><span>Powered by Lovelink</span></footer>
+</div>
 
+<script charset="utf-8" src="js/header.js"></script>
+
+
+<!-- ══ MEDIA: selection bar + viewer ══ -->
+<div class="m-bar" id="m-bar" hidden>
+  <span id="m-n">0 selected</span>
+  <button id="m-all" type="button">All</button>
+  <button id="m-cancel" type="button">Cancel</button>
+  <button id="m-favsel" type="button" disabled>♥ Favorite</button>
+  <button id="m-dl" type="button" class="pri" disabled>Download</button>
+</div>
+<div class="m-lb" id="m-lb" dir="ltr" hidden>
+  <div class="m-top"><button id="m-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span id="m-pos"></span><button id="m-one" type="button" class="dl">Download</button></div>
+  <div class="m-stage" id="m-stage"></div>
+  <div id="m-foot"><div class="m-cap" id="m-cap" dir="auto"></div>
+    <div id="m-acts"><button class="m-nav" id="m-prev" type="button" aria-label="Previous">‹</button><button id="m-fav" type="button" aria-label="Favorite">♡</button><button class="m-nav" id="m-next" type="button" aria-label="Next">›</button></div>
+  </div>
+</div>
+<style>
+#m-lb:not([hidden]){display:flex!important;flex-direction:column;background:#0d0c0a!important}
+#m-lb .m-top{position:static!important;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px!important;background:none!important}
+#m-x,#m-fav,#m-lb .m-nav{position:static!important;transform:none!important;flex:none;width:52px!important;height:52px!important;border-radius:50%!important;padding:0!important;display:grid!important;place-items:center;background:#24211c!important;border:0!important;color:#fff!important;font-size:24px}
+#m-x{width:44px!important;height:44px!important}
+#m-pos{color:#fff;font-size:.95rem}
+#m-one{background:none;border:0;color:#d9b66f;font:inherit;min-width:44px}
+#m-stage{position:static!important;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 8px!important}
+#m-stage img,#m-stage video{max-width:100%;max-height:100%;border-radius:12px!important}
+#m-foot{padding:12px 20px calc(env(safe-area-inset-bottom,0px) + 20px)}
+#m-cap{position:static!important;color:#fff;text-align:center;font-size:.9rem;margin:0 0 12px}
+#m-acts{display:flex;align-items:center;justify-content:space-between}
+#m-fav{width:64px!important;height:64px!important;font-size:30px}
+#m-fav.on{background:#d9b66f!important;color:#171410!important}
+.m-th .m-heart{position:absolute;top:6px;left:6px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.55);color:#e8c478;font-size:14px;pointer-events:none}
+#m-filters .gf{white-space:nowrap}
+</style>
+<style>
+/* selection bar replaces the tab bar instead of sitting on top of it */
+body:has(#m-bar:not([hidden])) #tabs{display:none!important}
+#m-bar:not([hidden]){flex-wrap:wrap;gap:8px}
+#m-bar #m-n{flex:1 0 100%;text-align:center}
+#m-bar button{flex:1 1 auto;white-space:nowrap}
+#m-dlfav:not([hidden]){display:block;width:calc(100% - 40px);margin:0 20px 14px}
+#m-fav{position:relative!important}
+#m-fav.burst::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #d9b66f;pointer-events:none;animation:favring .5s ease-out forwards}
+@keyframes favring{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.7)}}
+#m-fav.pop{animation:favpop .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes favpop{0%{transform:scale(.7)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){#m-fav.pop,#m-fav.burst::after{animation:none}}
+</style>
 <script>
-  // ======================================================================
-  // BACKEND: Supabase project "Lovelink"
-  // ----------------------------------------------------------------------
-  // NOT CONNECTED YET. The previous Supabase project/keys here belonged to
-  // a different invitation and have been removed. Wire up this
-  // invitation's own backend later, then restore a real fetch()-based
-  // supabaseRpc() below.
-  // ======================================================================
-  const SUPABASE_URL = '';
-  const SUPABASE_KEY = '';
-  const INVITATION_SLUG = '';
-
-  async function supabaseRpc(fn, body) {
-    // TODO: connect this invitation's own backend, then re-enable the
-    // fetch() call (see index.html for the same placeholder).
-    throw new Error('Backend not connected yet.');
-  }
-
-  function getAdminPassword() {
-    return sessionStorage.getItem('rsvp_admin_password') || '';
-  }
-
-  async function loadResponses() {
-    const rows = await supabaseRpc('get_rsvps_for_admin', {
-      p_slug: INVITATION_SLUG,
-      p_password: getAdminPassword()
-    });
-    return (rows || []).map(function (r) {
-      return {
-        id: r.id,
-        name: r.guest_name,
-        guestCount: r.guest_count,
-        attending: r.attending,
-        message: r.message,
-        drawing: r.drawing,
-        tableNumber: r.table_number,
-        source: 'form',
-        submittedAt: r.created_at
-      };
-    });
-  }
-
-  // ============ PASSWORD GATE ============
-  const gate = document.getElementById('gate');
-  const dash = document.getElementById('dash');
-  const gateForm = document.getElementById('gateForm');
-  const gatePassword = document.getElementById('gatePassword');
-  const gateError = document.getElementById('gateError');
-
-  function showDashboard() {
-    gate.classList.add('hidden');
-    dash.classList.add('show');
-    renderAll();
-  }
-
-  if (sessionStorage.getItem('rsvp_admin_password')) {
-    showDashboard();
-  }
-
-  gateForm.addEventListener('submit', async function (e) {
-    e.preventDefault();
-    const entered = gatePassword.value.trim();
-    const submitBtn = gateForm.querySelector('.gate-btn');
-    submitBtn.disabled = true;
-    gateError.textContent = '';
-    try {
-      const ok = await supabaseRpc('verify_admin_password', {
-        p_slug: INVITATION_SLUG,
-        p_password: entered
-      });
-      if (ok) {
-        sessionStorage.setItem('rsvp_admin_password', entered);
-        showDashboard();
-      } else {
-        gateError.textContent = 'Incorrect password.';
-        gatePassword.value = '';
-        gatePassword.focus();
-      }
-    } catch (err) {
-      gateError.textContent = 'Could not reach the server. Try again.';
-    } finally {
-      submitBtn.disabled = false;
-    }
-  });
-
-  document.getElementById('logoutBtn').addEventListener('click', function () {
-    sessionStorage.removeItem('rsvp_admin_password');
-    dash.classList.remove('show');
-    gate.classList.remove('hidden');
-    gatePassword.value = '';
-  });
-
-  // ============ RENDER DASHBOARD ============
-  const statResponses = document.getElementById('statResponses');
-  const statGuests = document.getElementById('statGuests');
-  const rsvpList = document.getElementById('rsvpList');
-  const listHeading = document.getElementById('listHeading');
-
-  function formatDate(iso) {
-    const d = new Date(iso);
-    if (isNaN(d.getTime())) return '';
-    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) +
-      ' · ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-  }
-
-  async function renderAll() {
-    let responses;
-    try {
-      responses = await loadResponses();
-    } catch (err) {
-      rsvpList.innerHTML = '<div class="empty-state">Could not load responses.<br>Check your connection and hit Refresh.</div>';
-      return;
-    }
-
-    responses.sort((a, b) => new Date(b.submittedAt) - new Date(a.submittedAt));
-
-    const totalResponses = responses.length;
-    const totalGuests = responses
-      .filter(function (r) { return r.attending; })
-      .reduce((sum, r) => sum + (Number(r.guestCount) || 1), 0);
-
-    statResponses.textContent = totalResponses;
-    statGuests.textContent = totalGuests;
-    listHeading.textContent = totalResponses + (totalResponses === 1 ? ' Response' : ' Responses');
-
-    if (totalResponses === 0) {
-      rsvpList.innerHTML = '<div class="empty-state">No RSVP responses yet.<br>They\'ll show up here as guests confirm.</div>';
-      return;
-    }
-
-    rsvpList.innerHTML = responses.map(function (r) {
-      return (
-        '<div class="rsvp-card">' +
-          '<div class="rsvp-card-main">' +
-            '<div class="rsvp-name">' + escapeHtml(r.name) + '</div>' +
-            '<div class="rsvp-meta">' + r.guestCount + ' ' + (r.guestCount === 1 ? 'guest' : 'guests') + '</div>' +
-            (r.message ? '<div class="rsvp-guests">' + escapeHtml(r.message) + '</div>' : '') +
-            (/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(r.drawing || '') ? '<img class="rsvp-drawing" alt="Drawing" src="' + r.drawing + '">' : '') +
-            '<span class="rsvp-tag"' + (r.attending ? '' : ' style="color:#c98a8a; background:rgba(201,138,138,0.14);"') + '>' +
-              (r.attending ? 'Attending' : 'Not Attending') +
-            '</span>' +
-          '</div>' +
-          '<div class="rsvp-side">' +
-            '<span class="rsvp-date">' + formatDate(r.submittedAt) + '</span>' +
-            '<button class="delete-btn" data-id="' + r.id + '" title="Delete">✕</button>' +
-          '</div>' +
-        '</div>'
-      );
-    }).join('');
-
-    rsvpList.querySelectorAll('.delete-btn').forEach(function (btn) {
-      btn.addEventListener('click', async function () {
-        if (!confirm('Remove this response?')) return;
-        btn.disabled = true;
-        try {
-          await supabaseRpc('admin_delete_rsvp', {
-            p_slug: INVITATION_SLUG,
-            p_password: getAdminPassword(),
-            p_rsvp_id: btn.getAttribute('data-id')
-          });
-          renderAll();
-        } catch (err) {
-          alert('Could not delete that response. Please try again.');
-          btn.disabled = false;
-        }
-      });
-    });
-  }
-
-  function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
-
-  document.getElementById('refreshBtn').addEventListener('click', renderAll);
-
-  // ============ MANUAL ADD MODAL ============
-  const modalOverlay = document.getElementById('modalOverlay');
-  const manualForm = document.getElementById('manualForm');
-
-  document.getElementById('addManualBtn').addEventListener('click', function () {
-    manualForm.reset();
-    modalOverlay.classList.add('show');
-  });
-
-  document.getElementById('cancelManualBtn').addEventListener('click', function () {
-    modalOverlay.classList.remove('show');
-  });
-
-  modalOverlay.addEventListener('click', function (e) {
-    if (e.target === modalOverlay) modalOverlay.classList.remove('show');
-  });
-
-  manualForm.addEventListener('submit', async function (e) {
-    e.preventDefault();
-    const name = document.getElementById('manualName').value.trim();
-    if (!name) return;
-    const attending = document.getElementById('manualAttending').value === 'yes';
-    const guestCount = parseInt(document.getElementById('manualGuestCount').value, 10);
-    const message = document.getElementById('manualMessage').value.trim();
-
-    const saveBtn = manualForm.querySelector('.action-btn.primary');
-    saveBtn.disabled = true;
-    try {
-      await supabaseRpc('admin_add_rsvp', {
-        p_slug: INVITATION_SLUG,
-        p_password: getAdminPassword(),
-        p_guest_name: name,
-        p_attending: attending,
-        p_guest_count: guestCount,
-        p_message: message || null,
-        p_table_number: null
-      });
-      modalOverlay.classList.remove('show');
-      renderAll();
-    } catch (err) {
-      alert('Could not save that response. Please try again.');
-    } finally {
-      saveBtn.disabled = false;
-    }
-  });
+(function(){
+  var f=document.getElementById('m-fav');
+  f.addEventListener('click',function(){setTimeout(function(){
+    f.classList.remove('pop','burst');void f.offsetWidth;
+    f.classList.add('pop');if(f.getAttribute('aria-pressed')==='true')f.classList.add('burst');
+  },0)});
+})();
 </script>
+<!-- ══ ADD MANUALLY ══ -->
+<style>
+/* 16px stops iOS from zooming when a field is focused */
+input,select,textarea{font-size:16px!important}
+#overlay{flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 16px!important}
+#add-form{width:100%!important;max-width:340px!important;height:auto!important;min-height:0!important;max-height:70vh!important;overflow:auto;border-radius:20px!important;padding:16px!important;margin:0!important}
+#add-form h2{font-size:1.2rem!important;margin:0 0 12px!important;text-align:center}
+#add-form .field{margin:0 0 12px!important}
+#add-form #f-name{height:46px!important;min-height:0!important}
+#add-form .seg button{min-height:48px!important}
+#add-form #f-names-wrap,#add-form:not(.has) .f2,#add-form:not(.has) #f-count-wrap,#add-form:not(.has) [type=submit]{display:none!important}
+#add-form .field label{margin-bottom:4px!important}
+#add-form .sheet-actions{position:static!important;margin:0!important;display:flex;gap:8px}
+#add-form .sheet-actions .btn{flex:1;height:44px!important;min-height:0!important}
+#add-form .stepper{display:none!important}
+#add-form .nums{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+#add-form .nums button{height:42px;border-radius:12px;border:1px solid rgba(138,109,41,.3);background:transparent;color:inherit;font:inherit;font-size:1.05rem}
+#add-form .nums button.on{background:#1c1813;color:#d9b66f;border-color:#b3954f}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var i=document.getElementById('f-count'),o=document.getElementById('overlay'),n=document.createElement('div');
+  n.className='nums';
+  for(var k=1;k<=10;k++){var b=document.createElement('button');b.type='button';b.textContent=k;n.appendChild(b)}
+  document.getElementById('f-count-wrap').appendChild(n);
+  function paint(){[].forEach.call(n.children,function(b){var on=b.textContent===String(i.value);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+  n.addEventListener('click',function(e){var b=e.target.closest('button');if(b){i.value=b.textContent;paint()}});
+  var f=document.getElementById('add-form'),name=document.getElementById('f-name');
+  f.querySelector('.seg').closest('.field').classList.add('f2');
+  function reveal(){f.classList.toggle('has',!!name.value.trim())}
+  name.addEventListener('input',reveal);
+  name.setAttribute('enterkeyhint','done');
+  name.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();name.blur()}});
+  f.addEventListener('click',function(e){if(e.target.closest('.seg button,.nums button'))name.blur()});
+  new MutationObserver(function(){reveal();paint()}).observe(o,{attributes:true,attributeFilter:['class']});
+  reveal();paint();
+});
+</script>
+<div class="overlay" id="overlay">
+  <form class="sheet" id="add-form">
+    <h2 class="serif">Record a reply</h2>
+    <div class="field"><label for="f-name">Full name</label><input id="f-name" required autocomplete="off" /></div>
+    <div class="field"><label>Response</label>
+      <div class="seg"><button type="button" class="on" data-v="yes">Attending</button><button type="button" data-v="no">Declined</button></div>
+    </div>
+    <div class="field" id="f-count-wrap"><label for="f-count">Number of guests</label><div class="stepper"><button type="button" id="f-minus" aria-label="Less">−</button><input id="f-count" type="number" min="1" max="10" value="1" /><button type="button" id="f-plus" aria-label="More">+</button></div></div>
+    <div class="field" id="f-names-wrap"><label for="f-names">Guest names (optional)</label><textarea id="f-names" placeholder="Separated by commas"></textarea></div>
+    <div class="sheet-actions">
+      <button type="button" class="btn btn-outline" id="cancel">Cancel</button>
+      <button type="submit" class="btn btn-primary">Save</button>
+    </div>
+  </form>
+</div>
+
+<script charset="utf-8" src="js/replies.js"></script>
+<script charset="utf-8" src="media-tools.js"></script><script charset="utf-8" src="js/media-and-guests.js"></script>
+<script charset="utf-8" src="invite-card.js"></script><script charset="utf-8" src="js/ui.js"></script>
+<script charset="utf-8" src="js/extras.js"></script>
+<script charset="utf-8" src="js/layout.js"></script>
+<script charset="utf-8" src="js/guestbook.js"></script>
+<script charset="utf-8" src="js/tour.js"></script>
+
 </body>
 </html>
